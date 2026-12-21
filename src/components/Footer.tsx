@@ -10,8 +10,15 @@ import { VegIcon } from "./VegIcon";
 export function Footer() {
   const pathname = usePathname();
 
-  // Homepage and revamped /menu render their own stage-black footer
-  if (pathname === "/" || pathname.startsWith("/menu")) return null;
+  // All active routes now render their own stage-black footer
+  if (
+    pathname === "/" ||
+    pathname.startsWith("/menu") ||
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/contact")
+  ) {
+    return null;
+  }
 
   return (
     <footer className="mt-16 border-t border-[#EAE0CE] bg-[#FFFDF9]">

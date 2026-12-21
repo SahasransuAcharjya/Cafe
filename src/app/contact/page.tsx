@@ -1,191 +1,193 @@
 import React from "react";
 import type { Metadata } from "next";
-import {
-  Clock,
-  CreditCard,
-  ExternalLink,
-  MapPin,
-  MessageCircle,
-  Navigation,
-  ParkingSquare,
-  Phone,
-  Smartphone,
-} from "lucide-react";
+import Link from "next/link";
+import { Navbar } from "@/components/Navbar";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
+import { ContactForm } from "@/components/ContactForm";
 import { CAFE_INFO, getWhatsAppOrderUrl } from "@/data/store";
-import { OpenStatusPill } from "@/components/OpenStatusPill";
-import { HoursTable } from "@/components/HoursTable";
-import { FadeUp } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: `Contact & Visit | ${CAFE_INFO.name}`,
   description:
-    "Visit Mera Mehfil Cafe opposite UCO Bank, CL-1, Basanti Nagar, Rourkela. Check live IST hours, get directions, call, or message us on WhatsApp.",
+    "Visit Mera Mehfil Cafe opposite UCO Bank, CL-1, Basanti Nagar, Rourkela. Check opening hours, directions, WhatsApp, or send an inquiry.",
 };
+
+const INSTAGRAM_URL = "https://www.instagram.com/";
 
 export default function ContactPage() {
   return (
-    <div className="w-full">
-      {/* Header */}
-      <section className="bg-cream-radial border-b border-[#EAE0CE]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-          <FadeUp immediate>
-            <h1 className="font-serif text-3xl font-bold tracking-tight text-[#2A2118] sm:text-4xl">
-              Visit &amp; Contact Us
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6E5D4B] sm:text-base">
-              Drop by for fresh evening snacks, call ahead for quick takeout, or
-              message us on WhatsApp directly.
-            </p>
-            <div className="mt-4">
-              <OpenStatusPill variant="detailed" />
+    <div className="min-h-screen w-full overflow-x-clip bg-[#110E09] text-[#FAF6F0]">
+      <Navbar solid />
+      <FloatingChatButton />
+
+      {/* Hero Header */}
+      <section className="w-full border-b border-[#FAF6F0]/12 pt-28 pb-12 md:pt-32 md:pb-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <p className="eb text-[11px] sm:text-xs">VISIT &amp; CONTACT</p>
+          <h1 className="h mt-3.5 text-[clamp(30px,6vw,54px)] leading-[1.06] tracking-[0.03em]">
+            FIND US IN{" "}
+            <span
+              className="italic text-[#C6922B]"
+              style={{ WebkitTextStroke: "0.35px #C6922B" }}
+            >
+              BASANTI NAGAR.
+            </span>
+          </h1>
+          <p className="font-castoro mt-3 max-w-xl text-lg italic leading-relaxed text-[#FAF6F0]/78 sm:text-xl">
+            Drop by for slow evenings opposite UCO Bank, CL-1, or write to us
+            for group pre-orders and private celebrations.
+          </p>
+        </div>
+      </section>
+
+      {/* 2-Column Editorial Layout */}
+      <section className="w-full py-14 md:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+            {/* Left Column — Details & Actions */}
+            <div className="lg:col-span-6">
+              <p className="eb text-[11px]">CAFE DESK</p>
+
+              <dl className="mt-5 divide-y divide-[#FAF6F0]/12 border-t border-b border-[#FAF6F0]/12">
+                <div className="py-5">
+                  <dt className="font-jost text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                    Address
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] leading-relaxed text-[#FAF6F0]/90">
+                    Opposite UCO Bank, CL-1, Basanti Nagar, Rourkela, Odisha
+                    769012
+                  </dd>
+                  <dd className="mt-1 text-xs text-[#FAF6F0]/55">
+                    Free parking outside · UPI, NFC &amp; cash accepted
+                  </dd>
+                </div>
+
+                <div className="py-5">
+                  <dt className="font-jost text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                    Opening Hours (IST)
+                  </dt>
+                  <dd className="mt-2 space-y-1.5 text-[14.5px] text-[#FAF6F0]/88">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span>Monday – Saturday</span>
+                      <span className="shrink-0 tabular-nums text-[#FAF6F0]/72">
+                        4:30 PM – 10:30 PM
+                      </span>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span>Sunday</span>
+                      <span className="shrink-0 tabular-nums text-[#FAF6F0]/72">
+                        4:00 PM – 10:30 PM
+                      </span>
+                    </div>
+                  </dd>
+                </div>
+
+                <div className="py-5">
+                  <dt className="font-jost text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                    Phone &amp; WhatsApp
+                  </dt>
+                  <dd className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
+                    <a
+                      href={CAFE_INFO.phoneHref}
+                      className="tabular-nums text-[#FAF6F0] underline decoration-[#C6922B]/60 underline-offset-4 transition-colors hover:text-[#C6922B]"
+                    >
+                      {CAFE_INFO.phone}
+                    </a>
+                    <a
+                      href={getWhatsAppOrderUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-jost text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6922B] transition-opacity hover:opacity-80"
+                    >
+                      Chat on WhatsApp →
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="py-5">
+                  <dt className="font-jost text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                    Instagram
+                  </dt>
+                  <dd className="mt-1.5 text-[15px]">
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FAF6F0]/88 underline decoration-[#FAF6F0]/25 underline-offset-4 transition-colors hover:border-[#C6922B] hover:text-[#C6922B]"
+                    >
+                      @meramehfilcafe
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Primary Filled Gold + Secondary Outlined Gold Pills */}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={CAFE_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-solid min-h-[48px] flex-1 bg-[#C6922B] px-6 text-[12px] text-[#17130F]"
+                >
+                  GET DIRECTIONS →
+                </a>
+                <Link
+                  href="/menu"
+                  className="btn min-h-[48px] flex-1 px-6 text-[12px]"
+                >
+                  PRE-ORDER MENU →
+                </Link>
+              </div>
             </div>
-          </FadeUp>
-        </div>
-      </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Address & Direct Actions Column */}
-          <div className="space-y-5 lg:col-span-7">
-            <FadeUp>
-              <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5 sm:p-6">
-                <div className="flex items-start gap-3">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C59B27]/35 bg-[#F5E9C6] text-[#9E7B1C]">
-                    <MapPin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                      Landmark Address
-                    </p>
-                    <h2 className="mt-1 font-serif text-xl font-bold text-[#2A2118] sm:text-2xl">
-                      In Front of UCO Bank, CL-1
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#6E5D4B] sm:text-base">
-                      {CAFE_INFO.address}
-                    </p>
-                  </div>
-                </div>
+            {/* Right Column — Dark Hairline Contact / Inquiry Form */}
+            <div className="lg:col-span-6">
+              <p className="eb text-[11px]">SEND A NOTE</p>
+              <h2 className="font-castoro mt-3 text-2xl font-normal uppercase tracking-[0.04em] text-[#FAF6F0] sm:text-3xl">
+                Write to Us.
+              </h2>
+              <p className="mt-2 mb-8 text-sm leading-relaxed text-[#FAF6F0]/[0.68]">
+                Planning a birthday evening, a table for friends, or have a
+                question about our pure-veg menu? Leave your note below.
+              </p>
 
-                {/* Styled Map Placeholder Visual */}
-                <div className="mt-5 flex h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-[#C59B27]/40 bg-gradient-to-br from-[#F5E9C6]/50 via-[#FDF8F0] to-[#EAE0CE]/35 p-4 text-center sm:h-48">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C59B27]/35 bg-[#FFFDF9] text-[#C59B27] shadow-xs">
-                    <Navigation className="h-4.5 w-4.5" />
-                  </span>
-                  <p className="mt-2 text-sm font-semibold text-[#2A2118]">
-                    CL-1, Basanti Nagar · Rourkela 769012
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#6E5D4B]">
-                    Right across from UCO Bank · Easy evening landmark
-                  </p>
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <a
-                    href={CAFE_INFO.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#C59B27] px-4 text-sm font-semibold text-[#FFFDF9] transition-colors hover:bg-[#9E7B1C]"
-                  >
-                    <Navigation className="h-4 w-4 shrink-0" />
-                    <span>Get Directions</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
-                  </a>
-
-                  <a
-                    href={CAFE_INFO.phoneHref}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#EAE0CE] bg-[#FDF8F0] px-4 text-sm font-semibold text-[#2A2118] transition-colors hover:border-[#C59B27] hover:bg-[#F5E9C6]/60"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#9E7B1C]" />
-                    <span>Tap to Call</span>
-                  </a>
-
-                  <a
-                    href={getWhatsAppOrderUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-[#2E7D32]/30 bg-[#2E7D32]/8 px-4 text-sm font-semibold text-[#2E7D32] transition-colors hover:bg-[#2E7D32] hover:text-[#FFFDF9]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>Message on WhatsApp</span>
-                  </a>
-                </div>
-
-                <p className="mt-3 text-center text-xs text-[#6E5D4B] sm:text-left">
-                  Phone &amp; WhatsApp:{" "}
-                  <a
-                    href={CAFE_INFO.phoneHref}
-                    className="font-semibold text-[#2A2118] underline decoration-[#C59B27]/50 underline-offset-2"
-                  >
-                    {CAFE_INFO.phone}
-                  </a>
-                </p>
-              </div>
-            </FadeUp>
-
-            {/* Parking & Payment Info Card */}
-            <FadeUp delay={0.06}>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C59B27]/30 bg-[#F5E9C6] text-[#9E7B1C]">
-                    <ParkingSquare className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-3 font-serif text-lg font-bold text-[#2A2118]">
-                    Free Parking
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E5D4B]">
-                    {CAFE_INFO.parkingNote}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C59B27]/30 bg-[#F5E9C6] text-[#9E7B1C]">
-                      <Smartphone className="h-5 w-5" />
-                    </span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#EAE0CE] bg-[#FDF8F0] text-[#6E5D4B]">
-                      <CreditCard className="h-4.5 w-4.5" />
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-serif text-lg font-bold text-[#2A2118]">
-                    UPI &amp; NFC Accepted
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E5D4B]">
-                    {CAFE_INFO.paymentNote}
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-          </div>
-
-          {/* Weekly Hours Table Column */}
-          <div className="lg:col-span-5">
-            <FadeUp delay={0.08}>
-              <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5 sm:p-6">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B27]/30 bg-[#F5E9C6] text-[#9E7B1C]">
-                    <Clock className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h2 className="font-serif text-xl font-bold text-[#2A2118]">
-                      Opening Hours
-                    </h2>
-                    <p className="text-xs text-[#6E5D4B]">
-                      Indian Standard Time (Asia/Kolkata)
-                    </p>
-                  </div>
-                </div>
-
-                <HoursTable />
-
-                <p className="mt-4 rounded-xl border border-[#EAE0CE] bg-[#F5E9C6]/45 p-3 text-xs leading-relaxed text-[#6E5D4B]">
-                  <strong className="text-[#2A2118]">Sunday bonus:</strong> We
-                  open 30 minutes earlier at <strong className="text-[#2A2118]">4:00 PM</strong> for relaxed family evenings.
-                </p>
-              </div>
-            </FadeUp>
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Minimal Stage-Black Copyright Footer */}
+      <footer className="w-full border-t border-[#FAF6F0]/12 bg-[#110E09] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+          <div>
+            <p className="font-castoro text-base text-[#FAF6F0]">
+              MERA <span className="text-[#C6922B]">MEHFIL</span> CAFE
+            </p>
+            <p className="mt-0.5 text-xs text-[#FAF6F0]/55">
+              © {new Date().getFullYear()} {CAFE_INFO.name} · Basanti Nagar,
+              Rourkela. All rights reserved.
+            </p>
+          </div>
+          <div className="font-jost flex items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF6F0]/65">
+            <Link href="/" className="transition-colors hover:text-[#C6922B]">
+              Story
+            </Link>
+            <Link
+              href="/menu"
+              className="transition-colors hover:text-[#C6922B]"
+            >
+              Menu
+            </Link>
+            <Link
+              href="/about"
+              className="transition-colors hover:text-[#C6922B]"
+            >
+              About
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

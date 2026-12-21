@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { ALL_MENU_ITEMS, formatINR } from "@/data/menu";
 
-const VISIT_MAPS_URL = "https://maps.app.goo.gl/UXsVmjePduyGmqFW6";
+const VISIT_MAPS_URL = "https://maps.app.goo.gl/FcweuizcivBpNMYq5";
 
 interface NavbarProps {
   /** Force frosted dark backdrop (defaults to true on inner pages, scroll-reactive on /) */

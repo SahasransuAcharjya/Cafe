@@ -1,270 +1,248 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Camera,
-  HeartHandshake,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Wallet,
-  ArrowRight,
-} from "lucide-react";
-import {
-  CAFE_INFO,
-  CUSTOMER_REVIEWS,
-  GALLERY_PLACEHOLDERS,
-} from "@/data/store";
-import { VegIcon } from "@/components/VegIcon";
-import { FadeUp } from "@/components/MotionPrimitives";
+import { Star } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
+import { CAFE_INFO, CUSTOMER_REVIEWS } from "@/data/store";
 
 export const metadata: Metadata = {
   title: `About & Reviews | ${CAFE_INFO.name}`,
   description:
-    "Discover the story behind Mera Mehfil Cafe—Basanti Nagar's cozy, hygienic, pocket-friendly 100% pure-veg evening cafe with a 5.0★ Google rating.",
+    "Discover the story behind Mera Mehfil Cafe in Basanti Nagar, Rourkela—a 100% pure-vegetarian evening corner with a 5.0★ Google rating.",
 };
+
+const HIGHLIGHTS = [
+  {
+    numeral: "01",
+    title: "100% Pure Veg Kitchen",
+    body: "Dedicated vegetarian preparation, crisp seasonal produce, and spotless counter hygiene on every evening service.",
+  },
+  {
+    numeral: "02",
+    title: "Crafted for Slow Evenings",
+    body: "Warm amber lighting, comfortable seating, and familiar comfort plates made to order without rushing your table.",
+  },
+  {
+    numeral: "03",
+    title: "Honest Neighborhood Pricing",
+    body: "Thoughtful cafe pours, burgers, and sharing platters priced fairly for Rourkela’s students, friends, and families.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <div className="w-full">
-      {/* Header */}
-      <section className="bg-cream-radial border-b border-[#EAE0CE]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-          <FadeUp immediate>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F5E9C6] px-3 py-1 text-xs font-semibold text-[#9E7B1C]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
-              <span>Our Story</span>
-            </div>
-            <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#2A2118] sm:text-4xl">
-              A Warm Corner Made for Evening Conversations
-            </h1>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6E5D4B] sm:text-base">
-              Tucked right in front of UCO Bank, CL-1 in Basanti Nagar,{" "}
-              {CAFE_INFO.name} was built with one simple promise: great pure-veg
-              comfort food, spotless hygiene, and prices that welcome students
-              and families every single evening.
+    <div className="min-h-screen w-full overflow-x-clip bg-[#110E09] text-[#FAF6F0]">
+      <Navbar solid />
+      <FloatingChatButton />
+
+      {/* Hero / Story Header */}
+      <section className="w-full border-b border-[#FAF6F0]/12 pt-28 pb-14 md:pt-32 md:pb-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <p className="eb text-[11px] sm:text-xs">ABOUT — OUR STORY</p>
+          <h1 className="h mt-3.5 max-w-4xl text-[clamp(30px,6vw,54px)] leading-[1.06] tracking-[0.03em]">
+            A QUIET CORNER, CRAFTED FOR EVERY{" "}
+            <span
+              className="italic text-[#C6922B]"
+              style={{ WebkitTextStroke: "0.35px #C6922B" }}
+            >
+              MEHFIL.
+            </span>
+          </h1>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+            <p className="font-castoro text-xl italic leading-relaxed text-[#FAF6F0]/88 md:col-span-6 sm:text-2xl">
+              “Good evenings need only three things: warm company, honest food,
+              and a table that never hurries you.”
             </p>
-          </FadeUp>
+            <div className="space-y-4 text-[15px] leading-relaxed text-[#FAF6F0]/[0.72] md:col-span-6">
+              <p>
+                Nestled directly opposite UCO Bank, CL-1 in Basanti Nagar,{" "}
+                <strong className="font-medium text-[#FAF6F0]">
+                  Mera Mehfil Cafe
+                </strong>{" "}
+                is a 100% pure-vegetarian neighborhood cafe built for slow
+                Rourkela evenings—whether you are dropping in after college
+                classes, catching up over thick cold coffee, or picking up
+                comfort plates for the family.
+              </p>
+              <p>
+                Every cup is poured fresh, every plate is layered to order, and
+                our kitchen stays transparently clean from the first evening
+                order at 4:30 PM until last call.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Story Card */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
-        <FadeUp>
-          <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5 sm:p-8">
-            <div className="grid gap-6 md:grid-cols-12 md:items-center">
-              <div className="space-y-4 md:col-span-7">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                  <MapPin className="h-3.5 w-3.5 text-[#C59B27]" />
-                  <span>Opposite UCO Bank, CL-1 · Basanti Colony</span>
-                </div>
-                <h2 className="font-serif text-2xl font-bold text-[#2A2118] sm:text-3xl">
-                  Cozy. Hygienic. Pocket-Friendly.
+      {/* Featured Highlights / Values Strip (3-column hairline grid) */}
+      <section className="w-full border-b border-[#FAF6F0]/12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 divide-y divide-[#FAF6F0]/12 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {HIGHLIGHTS.map((item) => (
+              <div
+                key={item.numeral}
+                className="py-9 md:px-8 md:py-12 first:md:pl-0 last:md:pr-0"
+              >
+                <span className="font-jost text-[11px] font-semibold tracking-[0.22em] text-[#C6922B]">
+                  {item.numeral}
+                </span>
+                <h2 className="font-castoro mt-3 text-xl font-normal uppercase tracking-[0.04em] text-[#FAF6F0]">
+                  {item.title}
                 </h2>
-                <p className="text-sm leading-relaxed text-[#6E5D4B] sm:text-base">
-                  Whether you are unwinding after college classes, picking up a
-                  cheesy pizza for the family, or catching up with friends over
-                  thick cold coffee, Mera Mehfil is meant to feel unhurried and
-                  welcoming. Every order is freshly prepared inside our 100%
-                  vegetarian kitchen—never rushed, always clean, and priced
-                  fairly for our Rourkela neighborhood.
+                <p className="mt-2.5 text-sm leading-relaxed text-[#FAF6F0]/[0.72]">
+                  {item.body}
                 </p>
-
-                <div className="pt-1">
-                  <Link
-                    href="/menu"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#C59B27] px-5 text-sm font-semibold text-[#FFFDF9] transition-colors hover:bg-[#9E7B1C]"
-                  >
-                    <span>Browse the Menu</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
               </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:col-span-5 md:grid-cols-1">
-                {[
-                  {
-                    icon: ShieldCheck,
-                    title: "Spotless Hygiene",
-                    text: "Fresh ingredients, sanitized seating, and dedicated pure-veg prep.",
-                  },
-                  {
-                    icon: Wallet,
-                    title: "Honest Pricing",
-                    text: "Menu favorites ranging from ₹69 to ₹189 for everyday hangouts.",
-                  },
-                  {
-                    icon: HeartHandshake,
-                    title: "Neighborhood Warmth",
-                    text: "Friendly owner hospitality with quick dine-in & takeout care.",
-                  },
-                ].map((pillar) => {
-                  const Icon = pillar.icon;
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="flex items-start gap-3 rounded-2xl border border-[#EAE0CE] bg-[#FDF8F0] p-3.5"
-                    >
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C59B27]/30 bg-[#F5E9C6] text-[#9E7B1C]">
-                        <Icon className="h-4.5 w-4.5" />
-                      </span>
-                      <div>
-                        <h3 className="font-serif text-base font-semibold text-[#2A2118]">
-                          {pillar.title}
-                        </h3>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[#6E5D4B]">
-                          {pillar.text}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            ))}
           </div>
-        </FadeUp>
+        </div>
       </section>
 
-      {/* Placeholder Photo Grid */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-14">
-        <FadeUp>
-          <div className="flex flex-wrap items-end justify-between gap-2">
+      {/* Customer Reviews Section */}
+      <section id="reviews" className="w-full scroll-mt-24 py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#FAF6F0]/12 pb-8 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                Cafe Gallery
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#2A2118] sm:text-3xl">
-                Glimpses of Mehfil
+              <p className="eb text-[11px] sm:text-xs">GUEST VOICES</p>
+              <h2 className="h mt-2.5 text-[clamp(26px,5vw,42px)] leading-[1.08] tracking-[0.04em]">
+                WORDS FROM{" "}
+                <span
+                  className="italic text-[#C6922B]"
+                  style={{ WebkitTextStroke: "0.25px #C6922B" }}
+                >
+                  OUR TABLE.
+                </span>
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE0CE] bg-[#FFFDF9] px-3 py-1 text-xs font-medium text-[#6E5D4B]">
-              <Camera className="h-3.5 w-3.5 text-[#C59B27]" />
-              Photo placeholders · ready for cafe shoots
-            </span>
-          </div>
-        </FadeUp>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {GALLERY_PLACEHOLDERS.map((slot, idx) => (
-            <FadeUp key={slot.id} delay={idx * 0.04}>
-              <div className="group overflow-hidden rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-2.5 transition-colors hover:border-[#C59B27]/55">
+            {/* Burnished Gold Overall Rating */}
+            <div className="flex items-center gap-4">
+              <span className="font-castoro text-4xl leading-none tabular-nums text-[#C6922B] sm:text-5xl">
+                {CAFE_INFO.rating.toFixed(1)}
+              </span>
+              <div>
                 <div
-                  className={`${slot.aspect} relative flex flex-col items-center justify-center rounded-xl border border-dashed border-[#C59B27]/35 bg-gradient-to-br from-[#F5E9C6]/65 via-[#FDF8F0] to-[#EAE0CE]/45 p-4 text-center`}
+                  className="flex items-center gap-1"
+                  aria-label="5 out of 5 stars"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C59B27]/30 bg-[#FFFDF9] text-[#9E7B1C] shadow-xs transition-transform group-hover:scale-105">
-                    <Camera className="h-4.5 w-4.5" />
-                  </span>
-                  <p className="mt-2.5 font-serif text-sm font-semibold text-[#2A2118] sm:text-base">
-                    {slot.title}
-                  </p>
-                  <p className="mt-1 text-[11px] leading-snug text-[#6E5D4B] sm:text-xs">
-                    {slot.caption}
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-3.5 w-3.5 fill-[#C6922B] text-[#C6922B]"
+                      strokeWidth={1.5}
+                    />
+                  ))}
+                </div>
+                <p className="font-jost mt-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FAF6F0]/[0.72]">
+                  {CAFE_INFO.reviewCount} Google Reviews
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Review Cards Grid */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {CUSTOMER_REVIEWS.map((review) => (
+              <article
+                key={review.id}
+                className="flex h-full flex-col justify-between border border-[#C6922B]/20 bg-[#FAF6F0]/[0.03] p-6 sm:p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-0.5">
+                      {Array.from({ length: review.rating }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="h-3 w-3 fill-[#C6922B] text-[#C6922B]"
+                          strokeWidth={1.5}
+                        />
+                      ))}
+                    </div>
+                    <span className="font-jost text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6922B]">
+                      {review.highlight}
+                    </span>
+                  </div>
+
+                  <p className="font-castoro mt-5 text-[18px] italic leading-relaxed text-[#FAF6F0]/92">
+                    “{review.quote}”
                   </p>
                 </div>
-              </div>
-            </FadeUp>
-          ))}
+
+                <div className="mt-6 flex items-baseline justify-between gap-4 border-t border-[#FAF6F0]/10 pt-4">
+                  <div>
+                    <p className="font-jost text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF6F0]">
+                      {review.author}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#FAF6F0]/55">
+                      {review.role}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[11px] text-[#FAF6F0]/50">
+                    {review.date}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Leave a Review CTA */}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-[#FAF6F0]/12 pt-8">
+            <p className="text-sm text-[#FAF6F0]/[0.72]">
+              Visited us recently in Basanti Nagar? Share your evening with us.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={CAFE_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn min-h-[44px] px-6 text-[11.5px]"
+              >
+                LEAVE A REVIEW →
+              </a>
+              <Link
+                href="/menu"
+                className="btn-solid min-h-[44px] px-6 text-[11.5px]"
+              >
+                EXPLORE MENU →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Reviews Section */}
-      <section
-        id="reviews"
-        className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12 sm:px-6 sm:pt-16"
-      >
-        <FadeUp>
-          <div className="rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-5 sm:p-8">
-            <div className="flex flex-col justify-between gap-5 border-b border-[#EAE0CE] pb-6 md:flex-row md:items-center">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                  Guest Voices
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-bold text-[#2A2118] sm:text-3xl">
-                  What Basanti Nagar Says
-                </h2>
-                <p className="mt-1.5 text-sm text-[#6E5D4B]">
-                  Sample highlights reflecting what guests love most about our
-                  evening cafe.
-                </p>
-              </div>
-
-              {/* Google Rating Summary Badge */}
-              <div className="flex items-center gap-4 rounded-2xl border border-[#C59B27]/35 bg-[#F5E9C6]/65 px-5 py-4">
-                <div className="text-center">
-                  <div className="font-serif text-3xl font-bold leading-none text-[#2A2118]">
-                    {CAFE_INFO.rating.toFixed(1)}
-                  </div>
-                  <div className="mt-1 text-[11px] font-semibold text-[#6E5D4B]">
-                    out of 5.0
-                  </div>
-                </div>
-                <div className="h-10 w-px bg-[#C59B27]/30" />
-                <div>
-                  <div
-                    className="flex items-center gap-0.5"
-                    aria-label="5 out of 5 stars"
-                  >
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 fill-[#C59B27] text-[#C59B27]"
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-1 text-xs font-semibold text-[#2A2118]">
-                    {CAFE_INFO.reviewCount} Google Reviews
-                  </p>
-                  <p className="inline-flex items-center gap-1 text-[11px] font-medium text-[#2E7D32]">
-                    <VegIcon size="sm" className="h-3 w-3" />
-                    100% Pure Veg Verified
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {CUSTOMER_REVIEWS.map((review, idx) => (
-                <FadeUp key={review.id} delay={idx * 0.05}>
-                  <article className="flex h-full flex-col justify-between rounded-2xl border border-[#EAE0CE] bg-[#FDF8F0] p-5 transition-colors hover:border-[#C59B27]/55">
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-0.5">
-                          {Array.from({ length: review.rating }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className="h-4 w-4 fill-[#C59B27] text-[#C59B27]"
-                            />
-                          ))}
-                        </div>
-                        <span className="rounded-full bg-[#F5E9C6] px-2.5 py-0.5 text-[11px] font-semibold text-[#9E7B1C]">
-                          {review.highlight}
-                        </span>
-                      </div>
-
-                      <p className="mt-3 text-sm leading-relaxed text-[#2A2118] sm:text-[15px]">
-                        “{review.quote}”
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-[#EAE0CE] pt-3">
-                      <div>
-                        <p className="text-sm font-semibold text-[#2A2118]">
-                          {review.author}
-                        </p>
-                        <p className="text-xs text-[#6E5D4B]">{review.role}</p>
-                      </div>
-                      <span className="text-[11px] font-medium text-[#6E5D4B]">
-                        {review.date}
-                      </span>
-                    </div>
-                  </article>
-                </FadeUp>
-              ))}
-            </div>
+      {/* Minimal Stage-Black Copyright Footer */}
+      <footer className="w-full border-t border-[#FAF6F0]/12 bg-[#110E09] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+          <div>
+            <p className="font-castoro text-base text-[#FAF6F0]">
+              MERA <span className="text-[#C6922B]">MEHFIL</span> CAFE
+            </p>
+            <p className="mt-0.5 text-xs text-[#FAF6F0]/55">
+              © {new Date().getFullYear()} {CAFE_INFO.name} · Basanti Nagar,
+              Rourkela. All rights reserved.
+            </p>
           </div>
-        </FadeUp>
-      </section>
+          <div className="font-jost flex items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF6F0]/65">
+            <Link href="/" className="transition-colors hover:text-[#C6922B]">
+              Story
+            </Link>
+            <Link
+              href="/menu"
+              className="transition-colors hover:text-[#C6922B]"
+            >
+              Menu
+            </Link>
+            <Link
+              href="/contact"
+              className="transition-colors hover:text-[#C6922B]"
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
