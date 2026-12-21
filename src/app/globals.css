@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Warm Cream & Burnished Gold Design System */
+  --background: #FAF6F0; /* warm cream */
+  --surface: #F2EAE0; /* soft latte beige */
+  --foreground: #2C1E16; /* deep espresso */
+  --accent: #C6922B; /* burnished gold */
+
+  /* Supporting palette tokens */
+  --bg-cream: var(--background);
+  --card-surface: var(--surface);
+  --primary-gold: var(--accent);
+  --deep-gold: #A3751D;
+  --champagne-tint: #F5E9C6;
+  --espresso-text: var(--foreground);
+  --muted-bronze: #6E5D4B;
+  --pure-veg-green: #2E7D32;
+  --hairline-border: #E5D9C8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+
+  --color-cream: var(--background);
+  --color-gold: var(--accent);
+  --color-gold-deep: var(--deep-gold);
+  --color-champagne: var(--champagne-tint);
+  --color-espresso: var(--foreground);
+  --color-bronze: var(--muted-bronze);
+  --color-veg: var(--pure-veg-green);
+  --color-border-cream: var(--hairline-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips & carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle gold focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle warm glow background for hero & section headers */
+.bg-cream-radial {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242, 234, 224, 0.9), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 95% 25%, rgba(198, 146, 43, 0.1), transparent 60%);
+}
