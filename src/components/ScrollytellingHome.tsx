@@ -2,142 +2,68 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-} from "framer-motion";
-import {
-  MapPin,
-  MessageCircle,
-  Sparkles,
-  Star,
-} from "lucide-react";
-import {
-  MENU_CATEGORIES,
-  type MenuCategoryId,
-} from "@/data/menu";
+import { MENU_CATEGORIES, type MenuCategoryId } from "@/data/menu";
 import { CAFE_INFO } from "@/data/store";
 import { MorphingCenterpiece } from "@/components/MorphingCenterpiece";
 import { OpenStatusPill } from "@/components/OpenStatusPill";
 import { MenuGrid } from "@/components/MenuGrid";
 
-const PILL_LABELS: Record<MenuCategoryId, string> = {
+const TAB_LABELS: Record<MenuCategoryId, string> = {
   "hot-beverages": "Hot Coffee",
   "cold-beverages": "Cold Beverages",
   "fast-food": "Fast Food",
   snacks: "Snacks",
 };
 
-interface PillBarProps {
-  activeCategory: MenuCategoryId;
-  onSelect: (id: MenuCategoryId) => void;
-  layoutGroupId: string;
-}
-
-function CategoryPillBar({
-  activeCategory,
-  onSelect,
-  layoutGroupId,
-}: PillBarProps) {
-  const listRef = useRef<HTMLDivElement>(null);
-
-  // Keep the active pill centered comfortably for one-thumb mobile scrolling
-  useEffect(() => {
-    const container = listRef.current;
-    if (!container) return;
-    const activeBtn = container.querySelector<HTMLButtonElement>(
-      `[data-pill-id="${activeCategory}"]`
-    );
-    if (!activeBtn) return;
-    const left =
-      activeBtn.offsetLeft -
-      container.clientWidth / 2 +
-      activeBtn.clientWidth / 2;
-    container.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [activeCategory]);
-
-  return (
-    <div
-      ref={listRef}
-      role="tablist"
-      aria-label="Menu categories"
-      className="flex items-center gap-2 overflow-x-auto px-4 py-2.5 no-scrollbar sm:px-6 lg:px-0"
-    >
-      {MENU_CATEGORIES.map((category) => {
-        const isActive = activeCategory === category.id;
-        return (
-          <button
-            key={category.id}
-            type="button"
-            role="tab"
-            data-pill-id={category.id}
-            aria-selected={isActive}
-            onClick={() => onSelect(category.id)}
-            className={`relative inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
-              isActive
-                ? "text-[#FAF6F0]"
-                : "border border-[#E5D9C8] bg-[#F2EAE0]/75 text-[#2C1E16] hover:border-[#C6922B]/60 hover:bg-[#F2EAE0]"
-            }`}
-          >
-            {isActive && (
-              <motion.span
-                layoutId={layoutGroupId}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 32,
-                }}
-                className="absolute inset-0 rounded-full bg-[#2C1E16] shadow-sm shadow-[#2C1E16]/15"
-              />
-            )}
-            <span className="relative z-10 flex items-center gap-1.5">
-              {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C6922B]" />
-              )}
-              <span>{PILL_LABELS[category.id]}</span>
-            </span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 export function ScrollytellingHome() {
   const [activeCategory, setActiveCategory] =
     useState<MenuCategoryId>("hot-beverages");
-  const mobileStickyRef = useRef<HTMLDivElement>(null);
+  const tabListRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Partial<Record<MenuCategoryId, HTMLElement | null>>>(
     {}
   );
-  const isProgrammaticScrollRef = useRef(false);
-  const scrollUnlockTimerRef = useRef<number | null>(null);
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const isAnchorJumpingRef = useRef(false);
+  const jumpTimerRef = useRef<number | null>(null);
 
-  // Release programmatic scroll lock on manual touch/wheel input
+  // Keep the active underline tab comfortably scrolled into view on narrow screens
   useEffect(() => {
-    const cancelLock = () => {
-      isProgrammaticScrollRef.current = false;
-      if (scrollUnlockTimerRef.current) {
-        window.clearTimeout(scrollUnlockTimerRef.current);
-        scrollUnlockTimerRef.current = null;
+    const container = tabListRef.current;
+    if (!container) return;
+    const activeTab = container.querySelector<HTMLButtonElement>(
+      `[data-tab-id="${activeCategory}"]`
+    );
+    if (!activeTab) return;
+    const left =
+      activeTab.offsetLeft -
+      container.clientWidth / 2 +
+      activeTab.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [activeCategory]);
+
+  // Cancel programmatic jump suppression as soon as the user scrolls manually
+  useEffect(() => {
+    const clearJump = () => {
+      isAnchorJumpingRef.current = false;
+      if (jumpTimerRef.current) {
+        window.clearTimeout(jumpTimerRef.current);
+        jumpTimerRef.current = null;
       }
     };
-    window.addEventListener("wheel", cancelLock, { passive: true });
-    window.addEventListener("touchstart", cancelLock, { passive: true });
+    window.addEventListener("wheel", clearJump, { passive: true });
+    window.addEventListener("touchstart", clearJump, { passive: true });
     return () => {
-      window.removeEventListener("wheel", cancelLock);
-      window.removeEventListener("touchstart", cancelLock);
+      window.removeEventListener("wheel", clearJump);
+      window.removeEventListener("touchstart", clearJump);
     };
   }, []);
 
-  // Automatically sync activeCategory as sections scroll into the reading band
+  // Calmly update active underline tab & editorial photo as sections enter view
   useEffect(() => {
     const visibleRatios = new Map<MenuCategoryId, number>();
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (isProgrammaticScrollRef.current) return;
+        if (isAnchorJumpingRef.current) return;
 
         for (const entry of entries) {
           const id = entry.target.getAttribute("data-category") as MenuCategoryId;
@@ -151,7 +77,6 @@ export function ScrollytellingHome() {
 
         if (visibleRatios.size === 0) return;
 
-        // Pick the category with highest visibility in the reading band
         let bestId: MenuCategoryId | null = null;
         let bestRatio = -1;
         for (const [id, ratio] of visibleRatios.entries()) {
@@ -160,13 +85,11 @@ export function ScrollytellingHome() {
             bestId = id;
           }
         }
-        if (bestId) {
-          setActiveCategory(bestId);
-        }
+        if (bestId) setActiveCategory(bestId);
       },
       {
-        rootMargin: "-42% 0px -38% 0px",
-        threshold: [0, 0.15, 0.35, 0.6, 0.9],
+        rootMargin: "-25% 0px -50% 0px",
+        threshold: [0, 0.2, 0.5, 0.8],
       }
     );
 
@@ -183,167 +106,125 @@ export function ScrollytellingHome() {
     const target = sectionRefs.current[id];
     if (!target) return;
 
-    // Lock observer briefly while smoothly scrolling past intermediate sections
-    isProgrammaticScrollRef.current = true;
-    if (scrollUnlockTimerRef.current) {
-      window.clearTimeout(scrollUnlockTimerRef.current);
-    }
-    scrollUnlockTimerRef.current = window.setTimeout(() => {
-      isProgrammaticScrollRef.current = false;
-    }, 850);
+    isAnchorJumpingRef.current = true;
+    if (jumpTimerRef.current) window.clearTimeout(jumpTimerRef.current);
+    jumpTimerRef.current = window.setTimeout(() => {
+      isAnchorJumpingRef.current = false;
+    }, 750);
 
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    const headerHeight = 56;
-    const stickyOffset = isDesktop
-      ? headerHeight + 72
-      : headerHeight + (mobileStickyRef.current?.offsetHeight ?? 300) + 12;
-
-    const top =
-      target.getBoundingClientRect().top + window.scrollY - stickyOffset;
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  }, [prefersReducedMotion]);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
 
   return (
     <div className="w-full bg-[#FAF6F0] text-[#2C1E16]">
-      {/* Sticky Minimal Header */}
-      <header className="sticky top-0 z-50 h-14 w-full border-b border-[#E5D9C8] bg-[#FAF6F0]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      {/* Single Sticky Minimal Header: Wordmark + Horizontal Underline Tab Bar */}
+      <header className="sticky top-0 z-50 w-full border-b border-[#2C1E16]/12 bg-[#FAF6F0]/95 backdrop-blur-sm">
+        {/* Wordmark Row */}
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl pr-1"
+            className="inline-flex min-h-[44px] min-w-0 items-center"
           >
-            <span className="truncate font-serif text-lg font-bold tracking-tight text-[#2C1E16] sm:text-xl">
+            <span className="truncate font-serif text-lg font-medium tracking-tight text-[#2C1E16] sm:text-xl">
               Mera <span className="text-[#C6922B]">Mehfil</span> Cafe
             </span>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-4">
             <OpenStatusPill variant="compact" />
-            <Link
-              href="/contact"
-              className="hidden min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#2C1E16] transition-colors hover:bg-[#F2EAE0] sm:inline-flex"
+            <nav
+              aria-label="Secondary links"
+              className="hidden items-center gap-5 sm:flex"
             >
-              Visit
-            </Link>
-            <Link
-              href="/about"
-              className="hidden min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#6E5D4B] transition-colors hover:bg-[#F2EAE0] hover:text-[#2C1E16] md:inline-flex"
+              <a
+                href="#about"
+                className="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5C4B3B] transition-colors hover:text-[#2C1E16]"
+              >
+                About
+              </a>
+              <a
+                href="#visit"
+                className="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5C4B3B] transition-colors hover:text-[#2C1E16]"
+              >
+                Visit
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        {/* Refined Minimal Horizontal Underline Tab Bar */}
+        <div className="border-t border-[#2C1E16]/10">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div
+              ref={tabListRef}
+              role="tablist"
+              aria-label="Menu categories"
+              className="-mb-px flex items-center gap-6 overflow-x-auto no-scrollbar sm:gap-8"
             >
-              Story
-            </Link>
+              {MENU_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    data-tab-id={category.id}
+                    aria-selected={isActive}
+                    onClick={() => handleSelectCategory(category.id)}
+                    className={`inline-flex min-h-[46px] shrink-0 items-center border-b-2 px-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors sm:text-xs ${
+                      isActive
+                        ? "border-[#C6922B] text-[#2C1E16]"
+                        : "border-transparent text-[#5C4B3B] hover:border-[#2C1E16]/25 hover:text-[#2C1E16]"
+                    }`}
+                  >
+                    {TAB_LABELS[category.id]}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Main Scrollytelling Container */}
-      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-12 lg:gap-10 lg:px-6">
-        {/* Left / Top Sticky Hero Stage holding MorphingCenterpiece */}
-        <div
-          ref={mobileStickyRef}
-          className="sticky top-14 z-30 border-b border-[#E5D9C8] bg-[#FAF6F0]/95 backdrop-blur-md lg:top-20 lg:col-span-5 lg:self-start lg:border-b-0 lg:bg-transparent lg:py-8 lg:backdrop-blur-none"
-        >
-          {/* Desktop Editorial Hero Heading */}
-          <div className="hidden lg:block">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C6922B]/35 bg-[#F2EAE0] px-3 py-1 text-xs font-semibold tracking-wide text-[#9E7B1C] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#C6922B]" />
-              <span>100% Pure Veg · Basanti Nagar</span>
-            </div>
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-[#2C1E16] xl:text-[2.85rem]">
-              Your Evening Corner in Basanti Colony.
+      {/* Calm Editorial Body — Natural Scrolling */}
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:grid lg:grid-cols-12 lg:gap-14 lg:pb-28 lg:pt-16">
+        {/* Left Editorial Column (scrolls naturally on mobile, quietly sticky on desktop) */}
+        <div className="mb-14 lg:col-span-5 lg:mb-0 lg:sticky lg:top-32 lg:self-start">
+          <div className="mb-6 lg:mb-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+              Basanti Nagar · Rourkela
+            </p>
+            <h1 className="mt-2.5 font-serif text-3xl font-normal leading-[1.16] tracking-tight text-[#2C1E16] sm:text-4xl lg:text-[2.7rem]">
+              Your quiet evening corner in Basanti Colony.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#6E5D4B] xl:text-base">
-              Scroll to explore every handcrafted cup, chilled cooler, crisp
-              roll, and sharing platter opposite UCO Bank, CL-1.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C4B3B] sm:text-[15px]">
+              100% pure-vegetarian espresso pours, chilled coolers, and warm
+              plates served fresh opposite UCO Bank, CL-1.
             </p>
           </div>
 
-          {/* Framed Editorial Photography Showcase */}
-          <div className="mx-auto w-full max-w-[340px] px-4 pt-3 sm:max-w-[390px] sm:px-6 lg:mx-0 lg:mt-6 lg:max-w-none lg:px-0 lg:pt-0">
-            <MorphingCenterpiece activeCategory={activeCategory} />
-          </div>
+          <MorphingCenterpiece activeCategory={activeCategory} />
 
-          {/* Mobile One-Thumb Scrollable Category Pill Bar */}
-          <div className="mt-2 lg:hidden">
-            <CategoryPillBar
-              activeCategory={activeCategory}
-              onSelect={handleSelectCategory}
-              layoutGroupId="mobile-category-pill"
-            />
-          </div>
-
-          {/* Desktop Quick Meta & Actions beneath centerpiece */}
-          <div className="mt-5 hidden space-y-3 lg:block">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#C6922B]/30 bg-[#F2EAE0] px-3 py-1 text-[#2C1E16]">
-                <Star className="h-3.5 w-3.5 fill-[#C6922B] text-[#C6922B]" />
-                {CAFE_INFO.rating.toFixed(1)} ({CAFE_INFO.reviewCount} Reviews)
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#E5D9C8] bg-[#FAF6F0] px-3 py-1 text-[#6E5D4B]">
-                <MapPin className="h-3.5 w-3.5 text-[#C6922B]" />
-                Opp. UCO Bank, CL-1
-              </span>
-            </div>
-
-            <div className="flex gap-2.5 pt-1">
-              <a
-                href={`https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent("Hi Mera Mehfil Cafe! I'd like to place an evening order.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#C6922B] px-4 text-sm font-semibold text-[#FAF6F0] transition-colors hover:bg-[#A3751D]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Order on WhatsApp</span>
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-2xl border border-[#E5D9C8] bg-[#F2EAE0] px-4 text-sm font-semibold text-[#2C1E16] transition-colors hover:border-[#C6922B]"
-              >
-                Directions
-              </Link>
-            </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C1E16]/12 pt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C4B3B]">
+            <span>{CAFE_INFO.rating.toFixed(1)} Google Rated</span>
+            <a
+              href={`https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent("Hi Mera Mehfil Cafe! I'd like to inquire about an evening order.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2C1E16] underline decoration-[#C6922B] underline-offset-4 transition-colors hover:text-[#C6922B]"
+            >
+              WhatsApp Order
+            </a>
           </div>
         </div>
 
-        {/* Right / Below Scrolling Menu Chapters */}
-        <div className="min-w-0 px-4 pb-16 pt-6 sm:px-6 lg:col-span-7 lg:px-0 lg:pb-24 lg:pt-6">
-          {/* Mobile Intro Banner right above first menu chapter */}
-          <div className="mb-6 rounded-2xl border border-[#E5D9C8] bg-[#F2EAE0]/70 p-4 lg:hidden">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                <Sparkles className="h-3.5 w-3.5 text-[#C6922B]" />
-                100% Pure Veg Cafe
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF6F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#2C1E16]">
-                <Star className="h-3 w-3 fill-[#C6922B] text-[#C6922B]" />
-                {CAFE_INFO.rating.toFixed(1)}
-              </span>
-            </div>
-            <h1 className="mt-2 font-serif text-2xl font-bold leading-snug text-[#2C1E16]">
-              Basanti Colony’s Cozy Evening Hangout.
-            </h1>
-            <p className="mt-1 text-xs leading-relaxed text-[#6E5D4B]">
-              Scroll through our menu below — tap any pill above to jump &amp;
-              morph the centerpiece.
-            </p>
-          </div>
-
-          {/* Desktop Sticky Category Filter Pill Bar */}
-          <div className="sticky top-14 z-30 -mx-2 mb-6 hidden border-b border-[#E5D9C8] bg-[#FAF6F0]/95 px-2 py-1 backdrop-blur-md lg:block">
-            <CategoryPillBar
-              activeCategory={activeCategory}
-              onSelect={handleSelectCategory}
-              layoutGroupId="desktop-category-pill"
-            />
-          </div>
-
-          {/* Categorized Menu Grid with staggered reveal & bottom-sheet pairing modal */}
+        {/* Right Column: Spacious Printed Boutique Menu */}
+        <div className="min-w-0 lg:col-span-7">
           <MenuGrid
             categories={MENU_CATEGORIES}
             activeCategory={activeCategory}
-            pillLabels={PILL_LABELS}
+            pillLabels={TAB_LABELS}
+            sectionClassName="scroll-mt-32"
             registerSectionRef={(id, el) => {
               sectionRefs.current[id] = el;
             }}
