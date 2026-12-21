@@ -34,6 +34,9 @@ export function Navbar() {
     };
   }, [open]);
 
+  // Let the homepage render its own minimal scrollytelling sticky header
+  if (pathname === "/") return null;
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#EAE0CE] bg-[#FDF8F0]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
