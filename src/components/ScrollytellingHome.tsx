@@ -118,7 +118,7 @@ export function ScrollytellingHome() {
   return (
     <div className="w-full bg-transparent text-[#2C1E16]">
       {/* Single Sticky Minimal Header: Wordmark + Horizontal Underline Tab Bar */}
-      <header className="sticky top-0 z-50 w-full border-b border-[#2C1E16]/12 bg-[#FAF6F0]/75 backdrop-blur-md">
+      <header className="glass-panel sticky top-0 z-50 w-full border-x-0 border-t-0">
         {/* Wordmark Row */}
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link

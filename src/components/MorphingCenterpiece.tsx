@@ -89,9 +89,8 @@ export function MorphingCenterpiece({
   );
 
   return (
-    <figure
-      className={`relative w-full overflow-hidden rounded-sm border border-[#C6922B]/40 bg-[#2C1E16] aspect-[4/3] lg:aspect-[4/5] ${className}`}
-    >
+    <div className={`glass-panel w-full rounded-sm p-2 sm:p-2.5 ${className}`}>
+      <figure className="relative w-full overflow-hidden rounded-[2px] border border-[#C6922B]/25 bg-[#2C1E16] aspect-[4/3] lg:aspect-[4/5]">
       {/* Stacked editorial plates with crisp 0.3s CSS opacity cross-fade */}
       {EDITORIAL_SLIDES.map((slide) => {
         const isActive = slide.id === activeCategory;
@@ -174,6 +173,7 @@ export function MorphingCenterpiece({
           </div>
         );
       })}
-    </figure>
+      </figure>
+    </div>
   );
 }

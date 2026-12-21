@@ -121,7 +121,7 @@ export function MenuGrid({
 
   return (
     <>
-      <div className="space-y-14 lg:space-y-20">
+      <div className="glass-panel space-y-14 rounded-sm p-5 sm:p-7 lg:space-y-16 lg:p-9">
         {categories.map((category) => {
           const isCurrent = activeCategory === category.id;
           const eyebrow = pillLabels?.[category.id] ?? category.label;
@@ -232,17 +232,17 @@ export function MenuGrid({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
               onClick={() => setSelectedItem(null)}
-              className="absolute inset-0 bg-[#2C1E16]/35"
+              className="absolute inset-0 bg-[#2C1E16]/25 backdrop-blur-[2px]"
             />
 
-            {/* Flat cream sheet */}
+            {/* Warm liquid glass drawer */}
             <motion.div
               key={selectedItem.id}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
-              className="relative z-10 max-h-[86dvh] w-full overflow-y-auto border-t border-[#2C1E16]/20 bg-[#FAF6F0] px-5 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] pt-5 sm:max-w-md sm:rounded-sm sm:border sm:border-[#2C1E16]/20 sm:p-7"
+              className="glass-panel relative z-10 max-h-[86dvh] w-full overflow-y-auto border-x-0 border-b-0 px-5 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] pt-5 sm:max-w-md sm:rounded-sm sm:border sm:p-7"
             >
             {/* Header row */}
             <div className="flex items-start justify-between gap-4 border-b border-[#2C1E16]/15 pb-4">

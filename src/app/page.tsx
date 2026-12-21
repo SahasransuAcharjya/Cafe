@@ -59,10 +59,10 @@ export default function HomePage() {
       {/* 2. Clean 2-Column Print-Style Visit Us Footer */}
       <footer
         id="visit"
-        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#FAF6F0]/45 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-16 backdrop-blur-[2px] sm:pt-24"
+        className="w-full scroll-mt-28 border-t border-[#2C1E16]/12 bg-transparent pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-14 sm:pt-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 border-b border-[#2C1E16]/15 pb-14 md:grid-cols-2 md:gap-16">
+          <div className="glass-panel grid grid-cols-1 gap-12 rounded-sm p-6 sm:p-10 md:grid-cols-2 md:gap-14 lg:p-12">
             {/* Column 1: Visit Us & Directions */}
             <div className="space-y-5">
               <div>
