@@ -1,14 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  MessageCircle,
-  Sparkles,
-  UtensilsCrossed,
-  X,
-} from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, X } from "lucide-react";
 import {
   ALL_MENU_ITEMS,
   MENU_CATEGORIES,
@@ -18,7 +12,6 @@ import {
   type MenuItem,
 } from "@/data/menu";
 import { CAFE_INFO } from "@/data/store";
-import { VegIcon } from "@/components/VegIcon";
 
 type FlatMenuItem = MenuItem & {
   categoryId: MenuCategoryId;
@@ -26,11 +19,9 @@ type FlatMenuItem = MenuItem & {
 };
 
 /**
- * Curated cross-category pairings so every suggestion comes from a
- * complementary category (e.g., Burgers → Classic Mojito, Momos → Masala Chai).
+ * Curated cross-category pairings so every suggestion complements the dish.
  */
 const PAIRING_MAP: Record<string, string> = {
-  // Hot Beverages → Fast Food / Snacks
   "kulhad-masala-chai": "veg-steamed-momos",
   "adarak-elaichi-tea": "pull-apart-garlic-bread",
   "mehfil-cappuccino": "cheese-corn-sandwich",
@@ -38,7 +29,6 @@ const PAIRING_MAP: Record<string, string> = {
   "classic-hot-chocolate": "peri-peri-fries",
   "kesar-badam-milk": "mehfil-evening-platter",
 
-  // Cold Beverages → Fast Food / Snacks
   "thick-cold-coffee": "mehfil-crispy-burger",
   "virgin-mint-mojito": "paneer-tikka-roll",
   "blue-lagoon-cooler": "loaded-cheese-nachos",
@@ -46,7 +36,6 @@ const PAIRING_MAP: Record<string, string> = {
   "belgian-kitkat-shake": "peri-peri-fries",
   "oreo-brownie-shake": "smoky-paneer-burger",
 
-  // Fast Food → Beverages
   "mehfil-crispy-burger": "virgin-mint-mojito",
   "smoky-paneer-burger": "virgin-mint-mojito",
   "paneer-tikka-roll": "peach-iced-tea",
@@ -54,7 +43,6 @@ const PAIRING_MAP: Record<string, string> = {
   "cheese-corn-sandwich": "mehfil-cappuccino",
   "white-sauce-pasta": "blue-lagoon-cooler",
 
-  // Snacks → Beverages
   "peri-peri-fries": "thick-cold-coffee",
   "loaded-cheese-nachos": "virgin-mint-mojito",
   "pull-apart-garlic-bread": "hazelnut-latte",
@@ -86,8 +74,8 @@ function getSuggestedPairing(item: FlatMenuItem): FlatMenuItem | null {
 
 function buildWhatsAppUrl(item: FlatMenuItem, pairing?: FlatMenuItem | null) {
   const message = pairing
-    ? `Hi Mera Mehfil Cafe! I'd like to order *${item.name}* (${formatINR(item.price)}) paired with *${pairing.name}* (${formatINR(pairing.price)}). Total: ${formatINR(item.price + pairing.price)}.`
-    : `Hi Mera Mehfil Cafe! I'd like to order *${item.name}* (${formatINR(item.price)}). Is it available right now?`;
+    ? `Hi Mera Mehfil Cafe! I'd like to order ${item.name} (${formatINR(item.price)}) paired with ${pairing.name} (${formatINR(pairing.price)}). Total: ${formatINR(item.price + pairing.price)}.`
+    : `Hi Mera Mehfil Cafe! I'd like to order ${item.name} (${formatINR(item.price)}). Is it available right now?`;
   return `https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -107,14 +95,13 @@ export function MenuGrid({
   sectionClassName = "scroll-mt-[360px] lg:scroll-mt-32",
 }: MenuGridProps) {
   const [selectedItem, setSelectedItem] = useState<FlatMenuItem | null>(null);
-  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const suggestedPairing = useMemo(
     () => (selectedItem ? getSuggestedPairing(selectedItem) : null),
     [selectedItem]
   );
 
-  // Lock page scroll & support Escape key when bottom sheet is open
+  // Lock page scroll & close on Escape while drawer is open
   useEffect(() => {
     if (!selectedItem) return;
 
@@ -134,7 +121,7 @@ export function MenuGrid({
 
   return (
     <>
-      <div className="space-y-12 lg:space-y-16">
+      <div className="space-y-14 lg:space-y-20">
         {categories.map((category) => {
           const isCurrent = activeCategory === category.id;
           const eyebrow = pillLabels?.[category.id] ?? category.label;
@@ -147,38 +134,32 @@ export function MenuGrid({
               ref={(el) => registerSectionRef?.(category.id, el)}
               className={sectionClassName}
             >
-              {/* Category Header */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-4 flex items-end justify-between gap-3 border-b border-[#E5D9C8] pb-3"
-              >
-                <div>
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#C6922B]">
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                        isCurrent ? "bg-[#C6922B]" : "bg-[#E5D9C8]"
-                      }`}
-                    />
+              {/* Printed Menu Section Heading */}
+              <div className="mb-2 flex items-end justify-between gap-4 border-b border-[#2C1E16]/25 pb-3">
+                <div className="min-w-0">
+                  <p
+                    className={`font-sans text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors ${
+                      isCurrent ? "text-[#C6922B]" : "text-[#6E5D4B]"
+                    }`}
+                  >
                     {eyebrow}
                   </p>
-                  <h2 className="mt-0.5 font-serif text-2xl font-bold text-[#2C1E16] sm:text-3xl">
+                  <h2 className="mt-1 font-serif text-2xl font-normal tracking-tight text-[#2C1E16] sm:text-3xl">
                     {category.label}
                   </h2>
-                  <p className="mt-1 text-xs text-[#6E5D4B] sm:text-sm">
+                  <p className="mt-1 font-serif text-sm italic text-[#6E5D4B]">
                     {category.tagline}
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#E5D9C8] bg-[#F2EAE0] px-2.5 py-1 text-[11px] font-semibold text-[#6E5D4B]">
-                  {category.items.length} items
-                </span>
-              </motion.div>
 
-              {/* 1 col on mobile, 2 cols on tablet/desktop */}
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-4">
-                {category.items.map((item, idx) => {
+                <span className="shrink-0 pb-0.5 font-sans text-[11px] font-medium tabular-nums tracking-[0.16em] text-[#6E5D4B]">
+                  {category.items.length.toString().padStart(2, "0")}
+                </span>
+              </div>
+
+              {/* Clean breathable rows: 1 col mobile, 2 cols desktop with generous column gap */}
+              <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 lg:gap-x-12">
+                {category.items.map((item) => {
                   const flatItem: FlatMenuItem = {
                     ...item,
                     categoryId: category.id,
@@ -186,74 +167,45 @@ export function MenuGrid({
                   };
 
                   return (
-                    <motion.div
+                    <button
                       key={item.id}
-                      initial={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: 16 }
-                      }
-                      whileInView={
-                        prefersReducedMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, y: 0 }
-                      }
-                      viewport={{ once: true, amount: "some" }}
-                      transition={{
-                        duration: 0.36,
-                        delay: Math.min(idx * 0.05, 0.25),
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
+                      type="button"
+                      onClick={() => setSelectedItem(flatItem)}
+                      aria-label={`${item.name}, ${formatINR(item.price)}. View details`}
+                      className="group flex w-full flex-col border-b border-[#2C1E16]/15 py-4 text-left transition-colors hover:border-[#C6922B]/55 focus-visible:outline-[#C6922B] sm:py-5"
                     >
-                      <button
-                        type="button"
-                        onClick={() => setSelectedItem(flatItem)}
-                        aria-label={`View details and pairing for ${item.name}, ${formatINR(item.price)}`}
-                        className="group flex h-full w-full flex-col justify-between rounded-2xl border border-[#C6922B]/20 bg-[#F2EAE0] p-4 text-left transition-all duration-200 hover:border-[#C6922B]/80 hover:bg-[#EFE5D8] active:scale-[0.99] focus-visible:outline-[#C6922B]"
-                      >
-                        <div className="w-full">
-                          {/* Top row: Veg dot + bestseller badge */}
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="flex min-w-0 items-start gap-2.5">
-                              {item.isVeg ? (
-                                <VegIcon size="sm" className="mt-1" />
-                              ) : (
-                                <span
-                                  className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border-[1.5px] border-[#A63A2B] bg-[#FAF6F0]"
-                                  aria-label="Non-vegetarian"
-                                >
-                                  <span className="h-2 w-2 rounded-full bg-[#A63A2B]" />
-                                </span>
-                              )}
-                              <h3 className="font-serif text-lg font-bold leading-snug text-[#2C1E16] transition-colors group-hover:text-[#A3751D]">
-                                {item.name}
-                              </h3>
-                            </div>
-
-                            {item.isBestseller && (
-                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C6922B] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#FAF6F0]">
-                                <Sparkles className="h-2.5 w-2.5" />
-                                Bestseller
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#6E5D4B]">
-                            {item.description}
-                          </p>
+                      {/* Top line: Veg dot + Serif item name (left) | Tabular ₹ price (right) */}
+                      <div className="flex w-full items-baseline justify-between gap-4">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span
+                            title={item.isVeg ? "Vegetarian" : "Non-vegetarian"}
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                              item.isVeg ? "bg-[#2E7D32]/85" : "bg-[#A63A2B]/85"
+                            }`}
+                          />
+                          <h3 className="truncate font-serif text-[17px] font-medium leading-snug text-[#2C1E16] transition-colors group-hover:text-[#A3751D] sm:text-lg">
+                            {item.name}
+                          </h3>
                         </div>
 
-                        <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-[#C6922B]/18 pt-3">
-                          <span className="text-base font-bold tracking-tight text-[#2C1E16]">
-                            {formatINR(item.price)}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E7B1C] transition-colors group-hover:text-[#2C1E16]">
-                            <span>Details &amp; pairing</span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                          </span>
-                        </div>
-                      </button>
-                    </motion.div>
+                        <span className="shrink-0 font-sans text-sm font-medium tabular-nums tracking-tight text-[#2C1E16] sm:text-[15px]">
+                          {formatINR(item.price)}
+                        </span>
+                      </div>
+
+                      {/* Description directly underneath */}
+                      <p className="mt-1.5 pl-3.5 text-[13px] leading-relaxed text-[#6E5D4B] line-clamp-2">
+                        {item.description}
+                      </p>
+
+                      {/* Understated micro-indicator for signature bestsellers */}
+                      {item.isBestseller && (
+                        <span className="mt-2 pl-3.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6922B]">
+                          SIGNATURE
+                        </span>
+                      )}
+                    </button>
                   );
                 })}
               </div>
@@ -262,171 +214,145 @@ export function MenuGrid({
         })}
       </div>
 
-      {/* Interactive Bottom-Sheet Modal (mobile sheet / desktop centered dialog) */}
+      {/* Simple flat cream bottom drawer (instant fade-in, crisp top hairline) */}
       <AnimatePresence>
         {selectedItem && (
           <div
             className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-4"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="menu-item-sheet-title"
+            aria-labelledby="menu-item-drawer-title"
           >
-            {/* Backdrop */}
+            {/* Dimmed backdrop */}
             <motion.button
               type="button"
               aria-label="Close item details"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
               onClick={() => setSelectedItem(null)}
-              className="absolute inset-0 bg-[#2C1E16]/45 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-[#2C1E16]/35"
             />
 
-            {/* Bottom Sheet Panel */}
+            {/* Flat cream sheet */}
             <motion.div
               key={selectedItem.id}
-              initial={
-                prefersReducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 64, scale: 0.98 }
-              }
-              animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, y: 0, scale: 1 }
-              }
-              exit={
-                prefersReducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 48, scale: 0.98 }
-              }
-              transition={{
-                type: "spring",
-                stiffness: 340,
-                damping: 32,
-                mass: 0.85,
-              }}
-              className="relative z-10 max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E5D9C8] bg-[#FAF6F0] px-5 pb-7 pt-3 shadow-2xl shadow-[#2C1E16]/25 sm:max-w-lg sm:rounded-3xl sm:p-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="relative z-10 max-h-[86dvh] w-full overflow-y-auto border-t border-[#2C1E16]/20 bg-[#FAF6F0] px-5 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] pt-5 sm:max-w-md sm:rounded-sm sm:border sm:border-[#2C1E16]/20 sm:p-7"
             >
-              {/* Mobile drag handle */}
-              <div
-                aria-hidden="true"
-                className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-[#C6922B]/35 sm:hidden"
-              />
-
-              {/* Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {selectedItem.isVeg && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2E7D32]/25 bg-[#2E7D32]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#2E7D32]">
-                        <VegIcon size="sm" className="h-3.5 w-3.5" />
-                        Pure Veg
-                      </span>
-                    )}
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                      {selectedItem.categoryLabel}
+            {/* Header row */}
+            <div className="flex items-start justify-between gap-4 border-b border-[#2C1E16]/15 pb-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6E5D4B]">
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        selectedItem.isVeg ? "bg-[#2E7D32]" : "bg-[#A63A2B]"
+                      }`}
+                    />
+                    {selectedItem.categoryLabel}
+                  </span>
+                  {selectedItem.isBestseller && (
+                    <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6922B]">
+                      SIGNATURE
                     </span>
-                    {selectedItem.isBestseller && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#C6922B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#FAF6F0]">
-                        <Sparkles className="h-2.5 w-2.5" />
-                        Bestseller
-                      </span>
-                    )}
-                  </div>
-
-                  <h3
-                    id="menu-item-sheet-title"
-                    className="mt-2.5 font-serif text-2xl font-bold leading-tight text-[#2C1E16]"
-                  >
-                    {selectedItem.name}
-                  </h3>
+                  )}
                 </div>
 
+                <h3
+                  id="menu-item-drawer-title"
+                  className="mt-2 font-serif text-2xl font-medium leading-tight text-[#2C1E16]"
+                >
+                  {selectedItem.name}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                aria-label="Close"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-[#6E5D4B] transition-colors hover:bg-[#F2EAE0] hover:text-[#2C1E16]"
+              >
+                <X className="h-4.5 w-4.5" />
+              </button>
+            </div>
+
+            {/* Price & Full Description */}
+            <div className="mt-4 flex items-baseline justify-between gap-3">
+              <span className="font-sans text-lg font-medium tabular-nums text-[#2C1E16]">
+                {formatINR(selectedItem.price)}
+              </span>
+              <span className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#6E5D4B]">
+                {selectedItem.isVeg ? "Vegetarian" : "Non-Veg"}
+              </span>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-[#6E5D4B]">
+              {selectedItem.description}
+            </p>
+
+            {/* Understated cross-category pairing */}
+            {suggestedPairing && (
+              <div className="mt-6 border-t border-[#2C1E16]/15 pt-4">
+                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                  Pairs Well With
+                </p>
                 <button
                   type="button"
-                  onClick={() => setSelectedItem(null)}
-                  aria-label="Close"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E5D9C8] bg-[#F2EAE0] text-[#2C1E16] transition-colors hover:border-[#C6922B]"
+                  onClick={() => setSelectedItem(suggestedPairing)}
+                  className="group mt-2 flex w-full items-baseline justify-between gap-4 border-b border-[#2C1E16]/15 pb-3 text-left transition-colors hover:border-[#C6922B]/60"
                 >
-                  <X className="h-5 w-5" />
+                  <div className="min-w-0">
+                    <span className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2E7D32]/85"
+                      />
+                      <span className="truncate font-serif text-base font-medium text-[#2C1E16] group-hover:text-[#A3751D]">
+                        {suggestedPairing.name}
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block pl-3.5 text-xs text-[#6E5D4B]">
+                      {suggestedPairing.categoryLabel}
+                    </span>
+                  </div>
+
+                  <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-sm font-medium tabular-nums text-[#2C1E16]">
+                    <span>{formatINR(suggestedPairing.price)}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#C6922B]" />
+                  </span>
                 </button>
               </div>
+            )}
 
-              {/* Price & Full Description */}
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-serif text-2xl font-bold text-[#2C1E16]">
-                  {formatINR(selectedItem.price)}
-                </span>
-                <span className="text-xs font-medium text-[#6E5D4B]">
-                  Freshly prepared · Taxes inclusive
-                </span>
-              </div>
+            {/* Clean flat WhatsApp actions */}
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <a
+                href={buildWhatsAppUrl(selectedItem)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-sm bg-[#2C1E16] px-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF6F0] transition-colors hover:bg-[#3F2C21]"
+              >
+                Order · {formatINR(selectedItem.price)}
+              </a>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#6E5D4B] sm:text-[15px]">
-                {selectedItem.description}
-              </p>
-
-              {/* Suggested Pairing Card */}
               {suggestedPairing && (
-                <div className="mt-5 rounded-2xl border border-[#C6922B]/35 bg-[#F2EAE0] p-4">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9E7B1C]">
-                    <UtensilsCrossed className="h-3.5 w-3.5 text-[#C6922B]" />
-                    <span>Best Paired With · {suggestedPairing.categoryLabel}</span>
-                  </div>
-
-                  <div className="mt-2.5 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        {suggestedPairing.isVeg && <VegIcon size="sm" />}
-                        <p className="truncate font-serif text-base font-bold text-[#2C1E16]">
-                          {suggestedPairing.name}
-                        </p>
-                      </div>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-[#6E5D4B]">
-                        {suggestedPairing.description}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedItem(suggestedPairing)}
-                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-[#C6922B]/40 bg-[#FAF6F0] px-3 text-xs font-semibold text-[#2C1E16] transition-colors hover:border-[#C6922B] hover:bg-[#C6922B] hover:text-[#FAF6F0]"
-                    >
-                      <span>{formatINR(suggestedPairing.price)}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Actions */}
-              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <a
-                  href={buildWhatsAppUrl(selectedItem)}
+                  href={buildWhatsAppUrl(selectedItem, suggestedPairing)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#C6922B] px-4 text-sm font-semibold text-[#FAF6F0] transition-colors hover:bg-[#A3751D]"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-sm border border-[#C6922B] bg-transparent px-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#2C1E16] transition-colors hover:bg-[#C6922B] hover:text-[#FAF6F0]"
                 >
-                  <MessageCircle className="h-4.5 w-4.5" />
-                  <span>Order · {formatINR(selectedItem.price)}</span>
+                  Order Pair ·{" "}
+                  {formatINR(selectedItem.price + suggestedPairing.price)}
                 </a>
-
-                {suggestedPairing && (
-                  <a
-                    href={buildWhatsAppUrl(selectedItem, suggestedPairing)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#2C1E16]/20 bg-[#2C1E16] px-4 text-sm font-semibold text-[#FAF6F0] transition-colors hover:bg-[#3F2C21]"
-                  >
-                    <span>
-                      Order Combo ·{" "}
-                      {formatINR(selectedItem.price + suggestedPairing.price)}
-                    </span>
-                  </a>
-                )}
-              </div>
+              )}
+            </div>
             </motion.div>
           </div>
         )}
