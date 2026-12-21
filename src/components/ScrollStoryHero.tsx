@@ -1145,37 +1145,64 @@ export function ScrollStoryHero() {
             marginLeft: "calc(30 * var(--u))",
           }}
         >
-          MERA MEHFIL
+          MERA <span className="text-[#C6922B]">MEHFIL</span>
         </span>
 
         {/* Centered logo */}
         <Link
           href="/"
-          className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center text-[#FAF6F0] max-[820px]:!top-8 max-[820px]:!text-[clamp(18px,4.8vw,24px)]"
+          className="absolute left-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-baseline whitespace-nowrap text-center leading-none max-[820px]:!top-[34px] max-[820px]:!text-[clamp(16px,4.5vw,22px)]"
           style={{
             fontFamily: fontCastoro,
-            fontSize: "calc(38 * var(--u))",
+            fontSize: "calc(34 * var(--u))",
             letterSpacing: "0.02em",
-            top: "calc(37 * var(--u))",
+            top: "calc(38 * var(--u))",
           }}
         >
           <span
-            aria-hidden="true"
-            className="mx-auto mb-0.5 flex items-center justify-center"
+            className="text-[#FAF6F0]/75"
+            style={{
+              fontSize: "0.78em",
+              letterSpacing: "0.14em",
+            }}
           >
-            <svg
-              viewBox="0 0 18 14"
-              className="h-[10px] w-[14px] min-[821px]:h-[calc(12*var(--u))] min-[821px]:w-[calc(16*var(--u))]"
-              fill="none"
-            >
-              <path
-                d="M9 1C11 4 13 6.2 13 8.8A4 4 0 0 1 5 8.8C5 6.2 7 4 9 1Z"
-                fill="#C6922B"
-              />
-              <circle cx="9" cy="9.2" r="1.4" fill="#FAF6F0" />
-            </svg>
+            MERA
           </span>
-          MERA MEHFIL CAFE
+          <span
+            className="relative mx-[0.28em] inline-flex flex-col items-center text-[#C6922B]"
+            style={{
+              fontSize: "1.18em",
+              letterSpacing: "0.04em",
+              WebkitTextStroke: "0.25px #C6922B",
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[calc(100%-2px)] left-1/2 -translate-x-1/2"
+            >
+              <svg
+                viewBox="0 0 18 14"
+                className="h-[9px] w-[12px] min-[821px]:h-[calc(12*var(--u))] min-[821px]:w-[calc(16*var(--u))]"
+                fill="none"
+              >
+                <path
+                  d="M9 1C11 4 13 6.2 13 8.8A4 4 0 0 1 5 8.8C5 6.2 7 4 9 1Z"
+                  fill="#C6922B"
+                />
+                <circle cx="9" cy="9.2" r="1.4" fill="#FAF6F0" />
+              </svg>
+            </span>
+            MEHFIL
+          </span>
+          <span
+            className="text-[#FAF6F0]/75"
+            style={{
+              fontSize: "0.78em",
+              letterSpacing: "0.14em",
+            }}
+          >
+            CAFE
+          </span>
         </Link>
 
         {/* Right nav links (desktop) */}
@@ -1565,7 +1592,13 @@ export function ScrollStoryHero() {
             >
               A PLATE FOR
               <br />
-              EVERY MEHFIL.
+              EVERY{" "}
+              <span
+                className="italic text-[#C6922B]"
+                style={{ WebkitTextStroke: "0.45px #C6922B" }}
+              >
+                MEHFIL.
+              </span>
             </h2>
             <p
               className="italic text-[#FAF6F0]/90 max-[820px]:!mt-1.5 max-[820px]:!text-[20px]"
