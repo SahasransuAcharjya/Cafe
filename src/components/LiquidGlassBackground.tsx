@@ -1,9 +1,16 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 
 const GRAIN_SVG_URI =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 export function LiquidGlassBackground() {
+  const pathname = usePathname();
+  // Homepage uses the pure #110E09 stage for the scroll-scrubbed film hero
+  if (pathname === "/") return null;
+
   return (
     <div
       aria-hidden="true"

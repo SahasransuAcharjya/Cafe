@@ -88,7 +88,7 @@ export function ScrollytellingHome() {
         if (bestId) setActiveCategory(bestId);
       },
       {
-        rootMargin: "-25% 0px -50% 0px",
+        rootMargin: "-38% 0px -38% 0px",
         threshold: [0, 0.2, 0.5, 0.8],
       }
     );
@@ -171,7 +171,7 @@ export function ScrollytellingHome() {
                     data-tab-id={category.id}
                     aria-selected={isActive}
                     onClick={() => handleSelectCategory(category.id)}
-                    className={`inline-flex min-h-[46px] shrink-0 items-center border-b-2 px-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors sm:text-xs ${
+                    className={`inline-flex h-[46px] shrink-0 items-center border-b-2 px-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors sm:text-xs ${
                       isActive
                         ? "border-[#C6922B] text-[#2C1E16]"
                         : "border-transparent text-[#5C4B3B] hover:border-[#2C1E16]/25 hover:text-[#2C1E16]"
@@ -186,18 +186,34 @@ export function ScrollytellingHome() {
         </div>
       </header>
 
-      {/* Calm Editorial Body — Natural Scrolling */}
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:grid lg:grid-cols-12 lg:gap-14 lg:pb-28 lg:pt-16">
-        {/* Left Editorial Column (scrolls naturally on mobile, quietly sticky on desktop) */}
-        <div className="mb-14 lg:col-span-5 lg:mb-0 lg:sticky lg:top-32 lg:self-start">
-          <div className="mb-6 lg:mb-8">
+      {/* Calm Editorial Body — Sticky mobile centerpiece directly over scrolling menu */}
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pb-24 sm:pt-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-14 lg:pb-28 lg:pt-14">
+        {/* Mobile-only intro scrolls naturally above the sticky centerpiece */}
+        <div className="mb-5 lg:hidden">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+            Basanti Nagar · Rourkela
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-normal leading-[1.16] tracking-tight text-[#2C1E16] sm:text-4xl">
+            Your quiet evening corner in Basanti Colony.
+          </h1>
+          <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#5C4B3B]">
+            100% pure-vegetarian espresso pours, chilled coolers, and warm
+            plates served fresh opposite UCO Bank, CL-1.
+          </p>
+        </div>
+
+        {/* Sticky Centerpiece Column:
+            - Mobile (< lg): direct child of the tall wrapper containing MenuGrid, pinned at top-[104px]
+            - Desktop (lg+): untouched tall two-column sticky left sidebar (lg:col-span-5 lg:sticky lg:top-28) */}
+        <div className="sticky top-[104px] z-20 -mx-4 border-b border-[#2C1E16]/10 bg-[#FAF6F0]/75 px-4 pb-3 pt-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:col-span-5 lg:top-28 lg:mx-0 lg:self-start lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="mb-7 hidden lg:block">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
               Basanti Nagar · Rourkela
             </p>
-            <h1 className="mt-2.5 font-serif text-3xl font-normal leading-[1.16] tracking-tight text-[#2C1E16] sm:text-4xl lg:text-[2.7rem]">
+            <h1 className="mt-2.5 font-serif text-[2.7rem] font-normal leading-[1.16] tracking-tight text-[#2C1E16]">
               Your quiet evening corner in Basanti Colony.
             </h1>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C4B3B] sm:text-[15px]">
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#5C4B3B]">
               100% pure-vegetarian espresso pours, chilled coolers, and warm
               plates served fresh opposite UCO Bank, CL-1.
             </p>
@@ -205,7 +221,7 @@ export function ScrollytellingHome() {
 
           <MorphingCenterpiece activeCategory={activeCategory} />
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C1E16]/12 pt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C4B3B]">
+          <div className="mt-5 hidden flex-wrap items-center justify-between gap-3 border-t border-[#2C1E16]/12 pt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C4B3B] lg:flex">
             <span>{CAFE_INFO.rating.toFixed(1)} Google Rated</span>
             <a
               href={`https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent("Hi Mera Mehfil Cafe! I'd like to inquire about an evening order.")}`}
@@ -219,16 +235,28 @@ export function ScrollytellingHome() {
         </div>
 
         {/* Right Column: Spacious Printed Boutique Menu */}
-        <div className="min-w-0 lg:col-span-7">
+        <div className="min-w-0 pt-5 lg:col-span-7 lg:pt-0">
           <MenuGrid
             categories={MENU_CATEGORIES}
             activeCategory={activeCategory}
             pillLabels={TAB_LABELS}
-            sectionClassName="scroll-mt-32"
+            sectionClassName="scroll-mt-[346px] sm:scroll-mt-[380px] lg:scroll-mt-28"
             registerSectionRef={(id, el) => {
               sectionRefs.current[id] = el;
             }}
           />
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C1E16]/12 pt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C4B3B] lg:hidden">
+            <span>{CAFE_INFO.rating.toFixed(1)} Google Rated</span>
+            <a
+              href={`https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent("Hi Mera Mehfil Cafe! I'd like to inquire about an evening order.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2C1E16] underline decoration-[#C6922B] underline-offset-4 transition-colors hover:text-[#C6922B]"
+            >
+              WhatsApp Order
+            </a>
+          </div>
         </div>
       </div>
     </div>

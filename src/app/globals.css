@@ -156,6 +156,18 @@ h3,
   animation: liquidDrift4 36s ease-in-out infinite alternate;
 }
 
+/* ScrollStoryHero hairline headline stroke & responsive nav sizing */
+.story-h {
+  -webkit-text-stroke: 0.2px currentColor;
+}
+
+@media (max-width: 820px) {
+  #story #nav {
+    height: 64px !important;
+    padding: 0 18px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .liquid-orb-1,
   .liquid-orb-2,
