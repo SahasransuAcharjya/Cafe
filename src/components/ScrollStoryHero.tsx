@@ -3,8 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import Lenis from "lenis";
-import { Navbar } from "@/components/Navbar";
-import { FloatingChatButton } from "@/components/FloatingChatButton";
 
 /* -------------------------------------------------------------------------- */
 /*  Exact Assets & Constants (CORS enabled)                                   */
@@ -1076,10 +1074,6 @@ export function ScrollStoryHero() {
       }
       className="relative w-full"
     >
-      {/* Shared Fixed Navigation & Floating Chat Button */}
-      <Navbar />
-      <FloatingChatButton />
-
       {/* Sticky Stage (#stage) */}
       <div
         id="stage"

@@ -1,8 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
-import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { ContactForm } from "@/components/ContactForm";
 import { CAFE_INFO, getWhatsAppOrderUrl } from "@/data/store";
 
@@ -17,9 +15,6 @@ const INSTAGRAM_URL = "https://www.instagram.com/";
 export default function ContactPage() {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#110E09] text-[#FAF6F0]">
-      <Navbar solid />
-      <FloatingChatButton />
-
       {/* Hero Header */}
       <section className="w-full border-b border-[#FAF6F0]/12 pt-28 pb-12 md:pt-32 md:pb-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">

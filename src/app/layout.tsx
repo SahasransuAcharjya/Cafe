@@ -7,6 +7,8 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -68,8 +70,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col bg-[#110E09] text-[#FAF6F0] antialiased overflow-x-clip">
-        <main className="flex-1 w-full">{children}</main>
+        <Navbar />
+        <main className="flex-1 w-full bg-[#110E09]">{children}</main>
         <Footer />
+        <FloatingChatButton />
       </body>
     </html>
   );

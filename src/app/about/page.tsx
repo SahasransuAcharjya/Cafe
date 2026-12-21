@@ -2,8 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
-import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { CAFE_INFO, CUSTOMER_REVIEWS } from "@/data/store";
 
 export const metadata: Metadata = {
@@ -33,9 +31,6 @@ const HIGHLIGHTS = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#110E09] text-[#FAF6F0]">
-      <Navbar solid />
-      <FloatingChatButton />
-
       {/* Hero / Story Header */}
       <section className="w-full border-b border-[#FAF6F0]/12 pt-28 pb-14 md:pt-32 md:pb-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">

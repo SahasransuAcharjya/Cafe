@@ -1,8 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
-import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { MenuClient } from "@/components/MenuClient";
 import { CAFE_INFO } from "@/data/store";
 
@@ -15,9 +13,6 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#110E09] text-[#FAF6F0]">
-      <Navbar solid />
-      <FloatingChatButton />
-
       {/* Editorial Stage-Black Menu Header */}
       <section className="w-full border-b border-[#FAF6F0]/12 pt-[calc(64*var(--u)+44px)] pb-10 max-[820px]:pt-24 max-[820px]:pb-8">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
