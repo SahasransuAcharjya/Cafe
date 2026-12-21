@@ -10,8 +10,8 @@ import { VegIcon } from "./VegIcon";
 export function Footer() {
   const pathname = usePathname();
 
-  // Homepage renders its own minimal copyright footer
-  if (pathname === "/") return null;
+  // Homepage and revamped /menu render their own stage-black footer
+  if (pathname === "/" || pathname.startsWith("/menu")) return null;
 
   return (
     <footer className="mt-16 border-t border-[#EAE0CE] bg-[#FFFDF9]">

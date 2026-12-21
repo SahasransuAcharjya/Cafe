@@ -1,68 +1,95 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Sparkles } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 import {
-  CATEGORIES,
-  MENU_ITEMS,
-  getWhatsAppOrderUrl,
-  type Category,
-} from "@/data/store";
-import { VegIcon } from "./VegIcon";
+  ALL_MENU_ITEMS,
+  MENU_CATEGORIES,
+  formatINR,
+  type MenuCategoryId,
+} from "@/data/menu";
+import { CAFE_INFO } from "@/data/store";
 
-type FilterOption = "All" | Category;
-
-const FILTER_TABS: FilterOption[] = ["All", ...CATEGORIES];
+const TAB_LABELS: Record<MenuCategoryId, string> = {
+  "hot-beverages": "HOT COFFEE",
+  "cold-beverages": "COLD BEVERAGES",
+  "fast-food": "FAST FOOD",
+  snacks: "SNACKS",
+};
 
 export function MenuClient() {
-  const [activeCategory, setActiveCategory] = useState<FilterOption>("All");
+  const [activeCategory, setActiveCategory] =
+    useState<MenuCategoryId>("hot-beverages");
+  // Lightweight pre-order tray state (ready for tomorrow's full cart wiring)
+  const [cart, setCart] = useState<Record<string, number>>({});
 
-  const filteredItems = useMemo(() => {
-    if (activeCategory === "All") return MENU_ITEMS;
-    return MENU_ITEMS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  const currentCategory =
+    MENU_CATEGORIES.find((cat) => cat.id === activeCategory) ??
+    MENU_CATEGORIES[0];
 
-  const countFor = (tab: FilterOption) =>
-    tab === "All"
-      ? MENU_ITEMS.length
-      : MENU_ITEMS.filter((item) => item.category === tab).length;
+  const updateQty = (itemId: string, delta: number) => {
+    setCart((prev) => {
+      const next = (prev[itemId] ?? 0) + delta;
+      if (next <= 0) {
+        const copy = { ...prev };
+        delete copy[itemId];
+        return copy;
+      }
+      return { ...prev, [itemId]: next };
+    });
+  };
+
+  const cartSummary = useMemo(() => {
+    let count = 0;
+    let total = 0;
+    const lines: string[] = [];
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = ALL_MENU_ITEMS.find((m) => m.id === id);
+      if (!item) continue;
+      count += qty;
+      total += item.price * qty;
+      lines.push(`${qty}× ${item.name} (${formatINR(item.price * qty)})`);
+    }
+
+    const msg =
+      lines.length > 0
+        ? `Hi Mera Mehfil Cafe! I'd like to pre-order:\n${lines.join("\n")}\nTotal: ${formatINR(total)}`
+        : "Hi Mera Mehfil Cafe! I'd like to place a pre-order.";
+
+    return {
+      count,
+      total,
+      whatsappHref: `https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent(msg)}`,
+    };
+  }, [cart]);
 
   return (
     <div className="w-full">
-      {/* Sticky Horizontal-Scroll Category Tabs */}
-      <div className="sticky top-16 z-30 border-b border-[#EAE0CE] bg-[#FDF8F0]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
+      {/* Sleek Dark-Mode Category Underline Tabs */}
+      <div className="sticky top-[64px] z-10 border-b border-[#FAF6F0]/12 bg-[#110E09]/92 backdrop-blur-md min-[821px]:top-[calc(64*var(--u))]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div
             role="tablist"
             aria-label="Menu categories"
-            className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar"
+            className="-mb-px flex items-center gap-6 overflow-x-auto no-scrollbar sm:gap-9"
           >
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeCategory === tab;
+            {MENU_CATEGORIES.map((category) => {
+              const isActive = category.id === activeCategory;
               return (
                 <button
-                  key={tab}
+                  key={category.id}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(tab)}
-                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-all ${
+                  onClick={() => setActiveCategory(category.id)}
+                  className={`font-jost inline-flex h-[50px] shrink-0 items-center border-b-2 px-0.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-colors cursor-pointer sm:text-xs ${
                     isActive
-                      ? "border-[#C59B27] bg-[#C59B27] text-[#FFFDF9] shadow-sm shadow-[#9E7B1C]/20"
-                      : "border-[#EAE0CE] bg-[#FFFDF9] text-[#6E5D4B] hover:border-[#C59B27]/60 hover:text-[#2A2118]"
+                      ? "border-[#C6922B] text-[#FAF6F0]"
+                      : "border-transparent text-[#FAF6F0]/55 hover:border-[#FAF6F0]/25 hover:text-[#FAF6F0]"
                   }`}
                 >
-                  <span>{tab}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none font-semibold ${
-                      isActive
-                        ? "bg-[#FFFDF9]/25 text-[#FFFDF9]"
-                        : "bg-[#F5E9C6] text-[#9E7B1C]"
-                    }`}
-                  >
-                    {countFor(tab)}
-                  </span>
+                  {TAB_LABELS[category.id]}
                 </button>
               );
             })}
@@ -70,107 +97,142 @@ export function MenuClient() {
         </div>
       </div>
 
-      {/* Menu Items Grid */}
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E5D4B]">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <VegIcon size="sm" />
-            Showing {filteredItems.length} pure-veg{" "}
-            {filteredItems.length === 1 ? "item" : "items"}
-            {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
-          </span>
-          <span className="hidden sm:inline">
-            Tap “Order on WhatsApp” to send a pre-filled message
+      {/* Category Intro & Hairline Menu Ledger */}
+      <div className="mx-auto max-w-5xl px-4 pb-28 pt-10 sm:px-6 sm:pt-14">
+        {/* Category Header */}
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 border-b border-[#FAF6F0]/18 pb-5">
+          <div className="min-w-0">
+            <p className="eb text-[11px]">{TAB_LABELS[currentCategory.id]}</p>
+            <h2 className="h mt-1.5 text-2xl leading-tight tracking-[0.04em] sm:text-4xl">
+              {currentCategory.label}
+            </h2>
+            <p className="font-castoro mt-1.5 text-base italic text-[#FAF6F0]/72 sm:text-lg">
+              {currentCategory.tagline}
+            </p>
+          </div>
+          <span className="font-jost shrink-0 pb-1 text-[11px] font-semibold tabular-nums uppercase tracking-[0.2em] text-[#C6922B]">
+            {currentCategory.items.length.toString().padStart(2, "0")} Selections
           </span>
         </div>
 
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3 lg:gap-4"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item) => (
-              <motion.article
+        {/* Hairline Ledger Rows (1 col mobile, 2 cols desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+          {currentCategory.items.map((item) => {
+            const qty = cart[item.id] ?? 0;
+
+            return (
+              <article
                 key={item.id}
-                layout
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="flex h-full flex-col justify-between rounded-2xl border border-[#EAE0CE] bg-[#FFFDF9] p-4 transition-colors hover:border-[#C59B27]/60 sm:p-5"
+                className="flex flex-col justify-between border-b border-[#FAF6F0]/12 py-6"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <VegIcon size="sm" className="mt-1.5" />
-                      <div className="min-w-0">
-                        <h2 className="font-serif text-lg font-bold leading-snug text-[#2A2118]">
-                          {item.name}
-                        </h2>
-                        <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-[#6E5D4B]/85">
-                          {item.category}
-                        </p>
-                      </div>
+                  {/* Row 1: Veg Dot + Castoro Cream Name | Tabular Burnished Gold Price */}
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        title="100% Pure Vegetarian"
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#43A047]"
+                      />
+                      <h3 className="font-castoro text-[19px] font-normal leading-snug text-[#FAF6F0] sm:text-[21px]">
+                        {item.name}
+                      </h3>
                     </div>
-
-                    {item.badge && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F5E9C6] px-2.5 py-1 text-[11px] font-semibold text-[#9E7B1C]">
-                        <Sparkles className="h-3 w-3 text-[#C59B27]" />
-                        {item.badge}
-                      </span>
-                    )}
+                    <span className="font-jost shrink-0 text-[16px] font-semibold tabular-nums tracking-tight text-[#C6922B]">
+                      {formatINR(item.price)}
+                    </span>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#6E5D4B]">
+                  {/* Description */}
+                  <p className="mt-2 pl-4 text-[13.5px] leading-relaxed text-[#FAF6F0]/[0.68]">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#EAE0CE]/85 pt-3.5">
-                  <div>
-                    <span className="text-[11px] font-medium uppercase tracking-wide text-[#6E5D4B]">
-                      Price
-                    </span>
-                    <p className="text-lg font-bold leading-tight text-[#2A2118]">
-                      ₹{item.price}
-                    </p>
-                  </div>
+                {/* Bottom Row: SIGNATURE micro-label + Outlined Gold + ADD pill */}
+                <div className="mt-4 flex items-center justify-between gap-3 pl-4">
+                  <span className="font-jost text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6922B]">
+                    {item.isBestseller ? "SIGNATURE" : "PURE VEG"}
+                  </span>
 
-                  <a
-                    href={getWhatsAppOrderUrl(item)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#C59B27]/45 bg-[#FDF8F0] px-3.5 text-xs font-semibold text-[#2A2118] transition-all hover:border-[#C59B27] hover:bg-[#C59B27] hover:text-[#FFFDF9] sm:text-sm"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#2E7D32] transition-colors group-hover:text-[#FFFDF9]" />
-                    <span>Order on WhatsApp</span>
-                  </a>
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.id, 1)}
+                      aria-label={`Add ${item.name} to pre-order`}
+                      className="btn min-h-[38px] px-4 text-[11px]"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>ADD</span>
+                    </button>
+                  ) : (
+                    <div className="inline-flex min-h-[38px] items-center rounded-full border-[1.5px] border-[#C6922B] bg-[#C6922B]/12 text-[#FAF6F0]">
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.id, -1)}
+                        aria-label={`Remove one ${item.name}`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#C6922B] transition-colors hover:bg-[#C6922B] hover:text-[#17130F] cursor-pointer"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="font-jost min-w-[24px] text-center text-xs font-semibold tabular-nums">
+                        {qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateQty(item.id, 1)}
+                        aria-label={`Add one more ${item.name}`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#C6922B] transition-colors hover:bg-[#C6922B] hover:text-[#17130F] cursor-pointer"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              </article>
+            );
+          })}
+        </div>
 
-        {/* Bottom Helpful Note */}
-        <div className="mt-8 rounded-2xl border border-[#EAE0CE] bg-[#F5E9C6]/45 p-4 text-center sm:p-5">
-          <p className="text-sm font-medium text-[#2A2118]">
-            Planning a group order or birthday treat in Basanti Nagar?
+        {/* All Categories Quick Jump Hint */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF6F0]/12 pt-6 text-xs text-[#FAF6F0]/60">
+          <p className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#43A047]" />
+            All dishes are 100% pure-vegetarian · Prepared fresh opposite UCO Bank, CL-1
           </p>
-          <p className="mt-1 text-xs text-[#6E5D4B] sm:text-sm">
-            Ping us on WhatsApp before 4:30 PM so we can keep everything warm
-            and ready for your evening pickup.
-          </p>
-          <a
-            href={getWhatsAppOrderUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3.5 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-[#C59B27] px-5 text-sm font-semibold text-[#FFFDF9] transition-colors hover:bg-[#9E7B1C]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Message for Bulk / Custom Order</span>
-          </a>
+          <span className="font-jost uppercase tracking-[0.16em] text-[#C6922B]/85">
+            {MENU_CATEGORIES.map((c) => c.items.length).reduce((a, b) => a + b, 0)}{" "}
+            Total Plates
+          </span>
         </div>
       </div>
+
+      {/* Slim Bottom Pre-Order Tray (appears when items are added) */}
+      {cartSummary.count > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#C6922B]/35 bg-[#17130F]/95 px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-jost flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6922B]">
+                <Check className="h-3.5 w-3.5" />
+                {cartSummary.count}{" "}
+                {cartSummary.count === 1 ? "Item" : "Items"} Selected
+              </p>
+              <p className="font-castoro text-lg tabular-nums text-[#FAF6F0]">
+                {formatINR(cartSummary.total)}
+              </p>
+            </div>
+
+            <a
+              href={cartSummary.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-solid min-h-[44px] shrink-0 px-5 text-[11.5px]"
+            >
+              Pre-Order →
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

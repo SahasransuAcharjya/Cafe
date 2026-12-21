@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import Lenis from "lenis";
-import { X, Search } from "lucide-react";
-import { ALL_MENU_ITEMS, formatINR } from "@/data/menu";
+import { Navbar } from "@/components/Navbar";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
 
 /* -------------------------------------------------------------------------- */
 /*  Exact Assets & Constants (CORS enabled)                                   */
@@ -21,8 +21,6 @@ const START_STILL_URL =
 
 const PLATE_URL =
   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261212_185641_f515eecd-aa12-4321-bd19-745355e006db.png&w=1920&q=85";
-
-const VISIT_MAPS_URL = "https://maps.app.goo.gl/UXsVmjePduyGmqFW6";
 
 type ClipKey = keyof typeof CLIPS;
 
@@ -288,39 +286,6 @@ export function ScrollStoryHero() {
 
   const lenisRef = useRef<Lenis | null>(null);
   const scrollToSRef = useRef<(targetS: number) => void>(() => {});
-
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return ALL_MENU_ITEMS.slice(0, 6);
-    return ALL_MENU_ITEMS.filter(
-      (item) =>
-        item.name.toLowerCase().includes(q) ||
-        item.categoryLabel.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q)
-    ).slice(0, 8);
-  }, [searchQuery]);
-
-  // Lock body scroll only while modal drawer/search is open
-  useEffect(() => {
-    if (!menuOpen && !searchOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        setSearchOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen, searchOpen]);
 
   useEffect(() => {
     const storyEl = storyRef.current;
@@ -1111,201 +1076,9 @@ export function ScrollStoryHero() {
       }
       className="relative w-full"
     >
-      {/* Fixed Navigation (#nav) */}
-      <header
-        id="nav"
-        className="fixed inset-x-0 top-0 z-20 flex items-center bg-transparent"
-        style={{
-          height: "calc(64 * var(--u))",
-          padding: "0 calc(28 * var(--u))",
-        }}
-      >
-        {/* Hamburger button */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
-          className="flex shrink-0 flex-col justify-between bg-transparent p-1 cursor-pointer max-[820px]:h-6 max-[820px]:w-7"
-          style={{
-            width: "calc(30 * var(--u))",
-            height: "calc(20 * var(--u))",
-          }}
-        >
-          <span className="block h-[2px] w-full bg-[#FAF6F0]" />
-          <span className="block h-[2px] w-full bg-[#FAF6F0]" />
-          <span className="block h-[2px] w-full bg-[#FAF6F0]" />
-        </button>
-
-        {/* Small wordmark (desktop) */}
-        <span
-          className="hidden min-[821px]:inline-block whitespace-nowrap text-[#FAF6F0]"
-          style={{
-            fontFamily: fontCastoro,
-            fontSize: "calc(25 * var(--u))",
-            marginLeft: "calc(30 * var(--u))",
-          }}
-        >
-          MERA <span className="text-[#C6922B]">MEHFIL</span>
-        </span>
-
-        {/* Centered logo */}
-        <Link
-          href="/"
-          className="absolute left-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-baseline whitespace-nowrap text-center leading-none max-[820px]:!top-[34px] max-[820px]:!text-[clamp(16px,4.5vw,22px)]"
-          style={{
-            fontFamily: fontCastoro,
-            fontSize: "calc(34 * var(--u))",
-            letterSpacing: "0.02em",
-            top: "calc(38 * var(--u))",
-          }}
-        >
-          <span
-            className="text-[#FAF6F0]/75"
-            style={{
-              fontSize: "0.78em",
-              letterSpacing: "0.14em",
-            }}
-          >
-            MERA
-          </span>
-          <span
-            className="relative mx-[0.28em] inline-flex flex-col items-center text-[#C6922B]"
-            style={{
-              fontSize: "1.18em",
-              letterSpacing: "0.04em",
-              WebkitTextStroke: "0.25px #C6922B",
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-[calc(100%-2px)] left-1/2 -translate-x-1/2"
-            >
-              <svg
-                viewBox="0 0 18 14"
-                className="h-[9px] w-[12px] min-[821px]:h-[calc(12*var(--u))] min-[821px]:w-[calc(16*var(--u))]"
-                fill="none"
-              >
-                <path
-                  d="M9 1C11 4 13 6.2 13 8.8A4 4 0 0 1 5 8.8C5 6.2 7 4 9 1Z"
-                  fill="#C6922B"
-                />
-                <circle cx="9" cy="9.2" r="1.4" fill="#FAF6F0" />
-              </svg>
-            </span>
-            MEHFIL
-          </span>
-          <span
-            className="text-[#FAF6F0]/75"
-            style={{
-              fontSize: "0.78em",
-              letterSpacing: "0.14em",
-            }}
-          >
-            CAFE
-          </span>
-        </Link>
-
-        {/* Right nav links (desktop) */}
-        <nav
-          aria-label="Primary"
-          className="ml-auto hidden min-[821px]:flex items-center"
-          style={{
-            gap: "calc(35 * var(--u))",
-            fontSize: "calc(13.5 * var(--u))",
-            fontWeight: 600,
-            letterSpacing: "0.14em",
-          }}
-        >
-          <Link
-            href="/menu"
-            className="text-[#FAF6F0] transition-colors hover:text-[#C6922B]"
-          >
-            MENU
-          </Link>
-          <Link
-            href="/events"
-            className="text-[#FAF6F0] transition-colors hover:text-[#C6922B]"
-          >
-            EVENTS
-          </Link>
-          <a
-            href={VISIT_MAPS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#FAF6F0] transition-colors hover:text-[#C6922B]"
-          >
-            VISIT
-          </a>
-        </nav>
-
-        {/* Outlined PRE-ORDER pill */}
-        <Link
-          href="/menu"
-          className="inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#C6922B] text-[#C6922B] transition-colors hover:bg-[#C6922B] hover:text-[#17130F] max-[820px]:ml-auto max-[820px]:!h-[30px] max-[820px]:!px-3 max-[820px]:!text-[11px]"
-          style={{
-            marginLeft: "calc(28 * var(--u))",
-            height: "calc(40 * var(--u))",
-            padding: "0 calc(20 * var(--u))",
-            fontSize: "calc(13 * var(--u))",
-            fontWeight: 600,
-            letterSpacing: "0.12em",
-          }}
-        >
-          PRE-ORDER
-        </Link>
-
-        {/* Search icon (desktop) */}
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          aria-label="Search menu"
-          className="hidden min-[821px]:inline-flex shrink-0 items-center justify-center text-[#FAF6F0] transition-colors hover:text-[#C6922B] cursor-pointer"
-          style={{
-            marginLeft: "calc(24 * var(--u))",
-            width: "calc(26 * var(--u))",
-            height: "calc(26 * var(--u))",
-          }}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            className="h-full w-full"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" strokeLinecap="round" />
-          </svg>
-        </button>
-      </header>
-
-      {/* Fixed Chat Button (#chat) */}
-      <Link
-        id="chat"
-        href="/events"
-        aria-label="Chat for birthday and private bookings"
-        className="fixed z-[21] flex items-center justify-center rounded-full bg-[#C6922B] text-[#17130F] shadow-lg transition-transform hover:scale-105 max-[820px]:!bottom-5 max-[820px]:!right-5 max-[820px]:!h-12 max-[820px]:!w-12"
-        style={{
-          width: "calc(72 * var(--u))",
-          height: "calc(72 * var(--u))",
-          right: "calc(26 * var(--u))",
-          bottom: "calc(50vh - 392 * var(--u))",
-        }}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          className="h-[46%] w-[46%]"
-        >
-          <path
-            d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8Z"
-            strokeLinejoin="round"
-          />
-          <path d="M8.5 8.5h7M8.5 11.5h4.5" strokeLinecap="round" />
-        </svg>
-      </Link>
+      {/* Shared Fixed Navigation & Floating Chat Button */}
+      <Navbar />
+      <FloatingChatButton />
 
       {/* Sticky Stage (#stage) */}
       <div
@@ -1682,129 +1455,6 @@ export function ScrollStoryHero() {
           ))}
         </div>
       </div>
-
-      {/* Navigation Drawer (opened by Hamburger) */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-50 flex">
-          <button
-            type="button"
-            aria-label="Close navigation"
-            onClick={() => setMenuOpen(false)}
-            className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
-          />
-          <aside className="relative z-10 flex h-full w-[min(320px,86vw)] flex-col justify-between border-r border-[#C6922B]/30 bg-[#17130F] p-6 text-[#FAF6F0]">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#FAF6F0]/15 pb-4">
-                <span style={{ fontFamily: fontCastoro }} className="text-xl">
-                  MERA MEHFIL
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="inline-flex h-10 w-10 items-center justify-center text-[#FAF6F0]/80 hover:text-[#C6922B]"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <nav className="mt-6 flex flex-col gap-1 text-sm font-semibold uppercase tracking-[0.16em]">
-                {[
-                  { href: "/", label: "Story" },
-                  { href: "/menu", label: "Menu" },
-                  { href: "/events", label: "Events & Bookings" },
-                  { href: "/about", label: "About & Reviews" },
-                  { href: "/contact", label: "Contact" },
-                  { href: "/login", label: "Sign In" },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[44px] items-center border-b border-[#FAF6F0]/10 text-[#FAF6F0]/90 transition-colors hover:text-[#C6922B]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-            <div className="space-y-2 text-xs text-[#FAF6F0]/70">
-              <p>In front of UCO Bank, CL-1, Basanti Nagar, Rourkela</p>
-              <a
-                href={VISIT_MAPS_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-block font-semibold uppercase tracking-[0.14em] text-[#C6922B] underline underline-offset-4"
-              >
-                Open in Google Maps
-              </a>
-            </div>
-          </aside>
-        </div>
-      )}
-
-      {/* Compact Search Modal */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-24">
-          <button
-            type="button"
-            aria-label="Close search"
-            onClick={() => setSearchOpen(false)}
-            className="absolute inset-0 bg-black/65 backdrop-blur-[2px]"
-          />
-          <div className="relative z-10 w-full max-w-lg border border-[#C6922B]/35 bg-[#17130F] p-5 text-[#FAF6F0]">
-            <div className="flex items-center gap-3 border-b border-[#FAF6F0]/20 pb-3">
-              <Search className="h-4.5 w-4.5 text-[#C6922B]" />
-              <input
-                type="search"
-                autoFocus
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search pure-veg plates, cold coffee, burgers..."
-                className="w-full bg-transparent text-sm text-[#FAF6F0] placeholder:text-[#FAF6F0]/45 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                aria-label="Close"
-                className="text-[#FAF6F0]/70 hover:text-[#C6922B]"
-              >
-                <X className="h-4.5 w-4.5" />
-              </button>
-            </div>
-            <div className="mt-3 max-h-[55vh] divide-y divide-[#FAF6F0]/10 overflow-y-auto">
-              {searchResults.length === 0 ? (
-                <p className="py-6 text-center text-sm text-[#FAF6F0]/60">
-                  No menu items match “{searchQuery}”.
-                </p>
-              ) : (
-                searchResults.map((item) => (
-                  <Link
-                    key={item.id}
-                    href="/menu"
-                    onClick={() => setSearchOpen(false)}
-                    className="flex items-baseline justify-between gap-4 py-3 transition-colors hover:text-[#C6922B]"
-                  >
-                    <div className="min-w-0">
-                      <p
-                        style={{ fontFamily: fontCastoro }}
-                        className="truncate text-base"
-                      >
-                        {item.name}
-                      </p>
-                      <p className="truncate text-xs text-[#FAF6F0]/55">
-                        {item.categoryLabel}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-sm tabular-nums text-[#C6922B]">
-                      {formatINR(item.price)}
-                    </span>
-                  </Link>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
