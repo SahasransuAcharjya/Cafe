@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 import {
   MapPin,
@@ -108,7 +106,6 @@ function CategoryPillBar({
 export function ScrollytellingHome() {
   const [activeCategory, setActiveCategory] =
     useState<MenuCategoryId>("hot-beverages");
-  const scrollyRef = useRef<HTMLDivElement>(null);
   const mobileStickyRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Partial<Record<MenuCategoryId, HTMLElement | null>>>(
     {}
@@ -116,18 +113,6 @@ export function ScrollytellingHome() {
   const isProgrammaticScrollRef = useRef(false);
   const scrollUnlockTimerRef = useRef<number | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
-
-  // Scroll-linked progress driving subtle GPU parallax & tilt on centerpiece
-  const { scrollYProgress } = useScroll({
-    target: scrollyRef,
-    offset: ["start start", "end end"],
-  });
-
-  const gentleTilt = useTransform(
-    scrollYProgress,
-    [0, 0.25, 0.5, 0.75, 1],
-    prefersReducedMotion ? [0, 0, 0, 0, 0] : [-3, 3, -2.5, 2.5, 0]
-  );
 
   // Release programmatic scroll lock on manual touch/wheel input
   useEffect(() => {
@@ -221,10 +206,6 @@ export function ScrollytellingHome() {
     });
   }, [prefersReducedMotion]);
 
-  const activeCategoryMeta =
-    MENU_CATEGORIES.find((cat) => cat.id === activeCategory) ??
-    MENU_CATEGORIES[0];
-
   return (
     <div className="w-full bg-[#FAF6F0] text-[#2C1E16]">
       {/* Sticky Minimal Header */}
@@ -258,10 +239,7 @@ export function ScrollytellingHome() {
       </header>
 
       {/* Main Scrollytelling Container */}
-      <div
-        ref={scrollyRef}
-        className="mx-auto max-w-6xl lg:grid lg:grid-cols-12 lg:gap-10 lg:px-6"
-      >
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-12 lg:gap-10 lg:px-6">
         {/* Left / Top Sticky Hero Stage holding MorphingCenterpiece */}
         <div
           ref={mobileStickyRef}
@@ -282,26 +260,13 @@ export function ScrollytellingHome() {
             </p>
           </div>
 
-          {/* MorphingCenterpiece with subtle scroll-linked parallax tilt */}
-          <motion.div
-            style={{ rotate: gentleTilt }}
-            className="relative px-4 pt-1 will-change-transform sm:px-6 lg:mt-2 lg:px-0 lg:pt-0"
-          >
-            <MorphingCenterpiece
-              activeCategory={activeCategory}
-              scrollProgress={scrollYProgress}
-              showLabel
-              className="max-h-[265px] sm:max-h-none"
-            />
-          </motion.div>
-
-          {/* Subtle mobile tagline strip */}
-          <p className="truncate px-4 pt-1 text-center text-xs font-medium text-[#6E5D4B] lg:hidden">
-            {activeCategoryMeta.tagline}
-          </p>
+          {/* Framed Editorial Photography Showcase */}
+          <div className="mx-auto w-full max-w-[340px] px-4 pt-3 sm:max-w-[390px] sm:px-6 lg:mx-0 lg:mt-6 lg:max-w-none lg:px-0 lg:pt-0">
+            <MorphingCenterpiece activeCategory={activeCategory} />
+          </div>
 
           {/* Mobile One-Thumb Scrollable Category Pill Bar */}
-          <div className="mt-1 lg:hidden">
+          <div className="mt-2 lg:hidden">
             <CategoryPillBar
               activeCategory={activeCategory}
               onSelect={handleSelectCategory}
