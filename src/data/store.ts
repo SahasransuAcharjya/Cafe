@@ -49,8 +49,7 @@ export const CAFE_INFO = {
   hoursSummary: "Mon–Sat: 4:30 PM – 10:30 PM | Sun: 4:00 PM – 10:30 PM",
   rating: 5.0,
   reviewCount: 37,
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Mera+Mehfil+Cafe+CL-1+Basanti+Nagar+Rourkela+Odisha+769012",
+  mapsUrl: "https://maps.app.goo.gl/UXsVmjePduyGmqFW6",
   parkingNote:
     "Free parking lot and easy street parking right outside UCO Bank, CL-1.",
   paymentNote:

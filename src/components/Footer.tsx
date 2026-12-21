@@ -1,10 +1,18 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MapPin, Phone, MessageCircle, Clock, Star } from "lucide-react";
 import { CAFE_INFO, getWhatsAppOrderUrl } from "@/data/store";
 import { VegIcon } from "./VegIcon";
 
 export function Footer() {
+  const pathname = usePathname();
+
+  // Homepage renders its own minimal copyright footer
+  if (pathname === "/") return null;
+
   return (
     <footer className="mt-16 border-t border-[#EAE0CE] bg-[#FFFDF9]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
