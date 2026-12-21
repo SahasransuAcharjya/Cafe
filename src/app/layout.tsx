@@ -43,7 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] font-sans antialiased overflow-x-clip">
         <Navbar />
         <main className="flex-1 w-full">{children}</main>
