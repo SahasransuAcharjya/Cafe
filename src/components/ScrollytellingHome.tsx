@@ -16,14 +16,12 @@ import {
 } from "lucide-react";
 import {
   MENU_CATEGORIES,
-  formatINR,
   type MenuCategoryId,
-  type MenuItem,
 } from "@/data/menu";
 import { CAFE_INFO } from "@/data/store";
 import { MorphingCenterpiece } from "@/components/MorphingCenterpiece";
 import { OpenStatusPill } from "@/components/OpenStatusPill";
-import { VegIcon } from "@/components/VegIcon";
+import { MenuGrid } from "@/components/MenuGrid";
 
 const PILL_LABELS: Record<MenuCategoryId, string> = {
   "hot-beverages": "Hot Coffee",
@@ -31,11 +29,6 @@ const PILL_LABELS: Record<MenuCategoryId, string> = {
   "fast-food": "Fast Food",
   snacks: "Snacks",
 };
-
-function getItemWhatsAppHref(item: MenuItem): string {
-  const text = `Hi Mera Mehfil Cafe! I'd like to order *${item.name}* (${formatINR(item.price)}). Is it available right now?`;
-  return `https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
-}
 
 interface PillBarProps {
   activeCategory: MenuCategoryId;
@@ -381,104 +374,15 @@ export function ScrollytellingHome() {
             />
           </div>
 
-          {/* Category Sections */}
-          <div className="space-y-12 lg:space-y-16">
-            {MENU_CATEGORIES.map((category) => {
-              const isCurrent = activeCategory === category.id;
-              return (
-                <section
-                  key={category.id}
-                  id={category.id}
-                  data-category={category.id}
-                  ref={(el) => {
-                    sectionRefs.current[category.id] = el;
-                  }}
-                  className="scroll-mt-[360px] lg:scroll-mt-32"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="mb-4 flex items-end justify-between gap-3 border-b border-[#E5D9C8] pb-3"
-                  >
-                    <div>
-                      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#C6922B]">
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                            isCurrent ? "bg-[#C6922B]" : "bg-[#E5D9C8]"
-                          }`}
-                        />
-                        {PILL_LABELS[category.id]}
-                      </p>
-                      <h2 className="mt-0.5 font-serif text-2xl font-bold text-[#2C1E16] sm:text-3xl">
-                        {category.label}
-                      </h2>
-                      <p className="mt-1 text-xs text-[#6E5D4B] sm:text-sm">
-                        {category.tagline}
-                      </p>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-[#E5D9C8] bg-[#F2EAE0] px-2.5 py-1 text-[11px] font-semibold text-[#6E5D4B]">
-                      {category.items.length} items
-                    </span>
-                  </motion.div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-3.5">
-                    {category.items.map((item, idx) => (
-                      <motion.article
-                        key={item.id}
-                        initial={{ opacity: 0, y: 14 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: "some" }}
-                        transition={{
-                          duration: 0.36,
-                          delay: Math.min(idx * 0.04, 0.2),
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5D9C8] bg-[#F2EAE0] p-4 transition-colors hover:border-[#C6922B]/65"
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="flex min-w-0 items-start gap-2">
-                              <VegIcon size="sm" className="mt-1" />
-                              <h3 className="font-serif text-base font-bold leading-snug text-[#2C1E16] sm:text-lg">
-                                {item.name}
-                              </h3>
-                            </div>
-                            {item.isBestseller && (
-                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C6922B] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#FAF6F0]">
-                                <Sparkles className="h-2.5 w-2.5" />
-                                Best
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="mt-2 text-xs leading-relaxed text-[#6E5D4B] sm:text-sm">
-                            {item.description}
-                          </p>
-                        </div>
-
-                        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[#E5D9C8]/90 pt-3">
-                          <span className="text-base font-bold text-[#2C1E16]">
-                            {formatINR(item.price)}
-                          </span>
-                          <a
-                            href={getItemWhatsAppHref(item)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#C6922B]/45 bg-[#FAF6F0] px-3.5 text-xs font-semibold text-[#2C1E16] transition-colors hover:border-[#C6922B] hover:bg-[#C6922B] hover:text-[#FAF6F0]"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-                            <span>Order</span>
-                          </a>
-                        </div>
-                      </motion.article>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+          {/* Categorized Menu Grid with staggered reveal & bottom-sheet pairing modal */}
+          <MenuGrid
+            categories={MENU_CATEGORIES}
+            activeCategory={activeCategory}
+            pillLabels={PILL_LABELS}
+            registerSectionRef={(id, el) => {
+              sectionRefs.current[id] = el;
+            }}
+          />
         </div>
       </div>
     </div>
