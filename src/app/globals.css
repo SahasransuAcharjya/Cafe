@@ -38,12 +38,12 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
-  background-color: var(--background);
+  background-color: #F8F3EB;
   color: var(--foreground);
 }
 
 body {
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   overflow-x: clip;
@@ -76,6 +76,77 @@ h3,
 
 /* Restrained editorial surface tint for secondary subpage headers */
 .bg-cream-radial {
-  background-color: var(--background);
-  background-image: linear-gradient(180deg, rgba(242, 234, 224, 0.55) 0%, var(--background) 100%);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(242, 234, 224, 0.45) 0%, transparent 100%);
+}
+
+/* Subtle CSS-only slow ambient drift for LiquidGlassBackground (20s+, zero bounce) */
+@keyframes liquidDrift1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2vw, 5vh, 0) scale(0.98);
+  }
+}
+
+@keyframes liquidDrift2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, 4vh, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-2vw, -3vh, 0) scale(0.97);
+  }
+}
+
+@keyframes liquidDrift3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3vw, -4vh, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-4vw, -2vh, 0) scale(0.98);
+  }
+}
+
+@keyframes liquidDrift4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -3vh, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(1vw, 3vh, 0) scale(0.99);
+  }
+}
+
+.liquid-orb-1 {
+  animation: liquidDrift1 26s ease-in-out infinite alternate;
+}
+.liquid-orb-2 {
+  animation: liquidDrift2 32s ease-in-out infinite alternate;
+}
+.liquid-orb-3 {
+  animation: liquidDrift3 28s ease-in-out infinite alternate;
+}
+.liquid-orb-4 {
+  animation: liquidDrift4 36s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-orb-1,
+  .liquid-orb-2,
+  .liquid-orb-3,
+  .liquid-orb-4 {
+    animation: none;
+  }
 }

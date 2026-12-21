@@ -9,14 +9,14 @@ const INSTAGRAM_URL = "https://www.instagram.com/";
 
 export default function HomePage() {
   return (
-    <div className="w-full overflow-x-clip bg-[#FAF6F0] text-[#2C1E16]">
+    <div className="w-full overflow-x-clip bg-transparent text-[#2C1E16]">
       {/* Editorial Wordmark, Sticky Underline Tabs, Framed Photo & Printed Menu */}
       <ScrollytellingHome />
 
       {/* 1. Calm About Mera Mehfil Story Strip */}
       <section
         id="about"
-        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#F2EAE0]/50"
+        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#F2EAE0]/40 backdrop-blur-[2px]"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start md:gap-12">
@@ -59,7 +59,7 @@ export default function HomePage() {
       {/* 2. Clean 2-Column Print-Style Visit Us Footer */}
       <footer
         id="visit"
-        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#FAF6F0] pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-16 sm:pt-24"
+        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#FAF6F0]/45 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-16 backdrop-blur-[2px] sm:pt-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-12 border-b border-[#2C1E16]/15 pb-14 md:grid-cols-2 md:gap-16">

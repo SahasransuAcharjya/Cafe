@@ -3,6 +3,7 @@ import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { LiquidGlassBackground } from "@/components/LiquidGlassBackground";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -48,7 +49,8 @@ export default function RootLayout({
       className={`${playfair.variable} ${jakarta.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] font-sans antialiased overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-transparent text-[var(--foreground)] font-sans antialiased overflow-x-clip">
+        <LiquidGlassBackground />
         <Navbar />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
