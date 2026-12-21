@@ -16,7 +16,7 @@ export default function HomePage() {
       {/* 1. Calm About Mera Mehfil Story Strip */}
       <section
         id="about"
-        className="w-full scroll-mt-28 border-t border-[#2C1E16]/15 bg-[#F2EAE0]/40 backdrop-blur-[2px]"
+        className="w-full scroll-mt-28 border-t border-[#2C1E16]/12 bg-transparent"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start md:gap-12">

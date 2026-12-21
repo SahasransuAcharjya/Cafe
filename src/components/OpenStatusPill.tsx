@@ -25,10 +25,10 @@ export function OpenStatusPill({
   if (!status) {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full border border-[#EAE0CE] bg-[#F5E9C6]/60 px-2.5 py-1 text-xs font-medium text-[#6E5D4B] ${className}`}
+        className={`glass-panel inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#5C4B3B] ${className}`}
         aria-live="polite"
       >
-        <span className="h-2 w-2 rounded-full bg-[#C59B27]/60" />
+        <span className="h-2 w-2 rounded-full bg-[#C6922B]/70" />
         <span>IST Hours</span>
       </span>
     );
@@ -37,10 +37,8 @@ export function OpenStatusPill({
   if (variant === "detailed") {
     return (
       <div
-        className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border px-3.5 py-2 text-sm ${
-          status.isOpen
-            ? "border-[#2E7D32]/25 bg-[#2E7D32]/8 text-[#2E7D32]"
-            : "border-[#C59B27]/35 bg-[#F5E9C6]/75 text-[#6E5D4B]"
+        className={`glass-panel inline-flex flex-wrap items-center gap-2 rounded-2xl px-3.5 py-2 text-sm ${
+          status.isOpen ? "text-[#2E7D32]" : "text-[#5C4B3B]"
         } ${className}`}
         aria-live="polite"
       >
@@ -50,14 +48,14 @@ export function OpenStatusPill({
           )}
           <span
             className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-              status.isOpen ? "bg-[#2E7D32]" : "bg-[#C59B27]"
+              status.isOpen ? "bg-[#2E7D32]" : "bg-[#C6922B]"
             }`}
           />
         </span>
-        <span className="font-semibold text-[#2A2118]">
+        <span className="font-semibold text-[#2C1E16]">
           {status.isOpen ? "Open Now" : "Currently Closed"}
         </span>
-        <span className="text-[#6E5D4B]">· {status.detail}</span>
+        <span className="text-[#5C4B3B]">· {status.detail}</span>
       </div>
     );
   }
@@ -65,10 +63,8 @@ export function OpenStatusPill({
   return (
     <span
       title={status.detail}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] sm:text-xs font-semibold leading-none whitespace-nowrap transition-colors ${
-        status.isOpen
-          ? "border-[#2E7D32]/25 bg-[#2E7D32]/10 text-[#2E7D32]"
-          : "border-[#C59B27]/35 bg-[#F5E9C6] text-[#6E5D4B]"
+      className={`glass-panel inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-semibold leading-none whitespace-nowrap transition-colors ${
+        status.isOpen ? "text-[#2E7D32]" : "text-[#2C1E16]"
       } ${className}`}
       aria-live="polite"
     >
@@ -78,7 +74,7 @@ export function OpenStatusPill({
         )}
         <span
           className={`relative inline-flex h-2 w-2 rounded-full ${
-            status.isOpen ? "bg-[#2E7D32]" : "bg-[#C59B27]"
+            status.isOpen ? "bg-[#2E7D32]" : "bg-[#C6922B]"
           }`}
         />
       </span>

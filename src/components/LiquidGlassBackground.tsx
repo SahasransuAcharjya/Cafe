@@ -9,39 +9,39 @@ export function LiquidGlassBackground() {
       aria-hidden="true"
       className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[#F8F3EB]"
     >
-      {/* Orb 1: Soft champagne gold (top-left) */}
+      {/* Warm burnished gold orb (upper-left / framing the header & centerpiece) */}
       <div
-        className="liquid-orb-1 absolute -left-[12vw] -top-[10vh] h-[62vw] w-[62vw] min-h-[340px] min-w-[340px] max-h-[760px] max-w-[760px] rounded-full blur-[96px] sm:blur-[120px] will-change-transform"
+        className="liquid-orb-1 absolute -left-[10vw] -top-[8vh] h-[56vw] w-[56vw] min-h-[340px] min-w-[340px] max-h-[680px] max-w-[680px] rounded-full blur-[70px] will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(230, 201, 140, 0.35) 0%, rgba(230, 201, 140, 0.14) 48%, rgba(230, 201, 140, 0) 75%)",
+            "radial-gradient(circle, rgba(198, 146, 43, 0.45) 0%, transparent 65%)",
         }}
       />
 
-      {/* Orb 2: Warm latte (top-right / mid) */}
+      {/* Deep roasted caramel/espresso accent orb (top-right edge behind cards) */}
       <div
-        className="liquid-orb-2 absolute -right-[14vw] top-[14vh] h-[68vw] w-[68vw] min-h-[360px] min-w-[360px] max-h-[820px] max-w-[820px] rounded-full blur-[104px] sm:blur-[132px] will-change-transform"
+        className="liquid-orb-2 absolute -right-[12vw] top-[6vh] h-[50vw] w-[50vw] min-h-[320px] min-w-[320px] max-h-[640px] max-w-[640px] rounded-full blur-[70px] will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(223, 204, 181, 0.45) 0%, rgba(223, 204, 181, 0.2) 50%, rgba(223, 204, 181, 0) 76%)",
+            "radial-gradient(circle, rgba(120, 74, 40, 0.35) 0%, transparent 65%)",
         }}
       />
 
-      {/* Orb 3: Muted amber whisper (lower-center) */}
+      {/* Soft champagne amber orb sweeping slowly behind the menu ledger */}
       <div
-        className="liquid-orb-3 absolute -bottom-[14vh] left-[18vw] h-[64vw] w-[64vw] min-h-[320px] min-w-[320px] max-h-[740px] max-w-[740px] rounded-full blur-[100px] sm:blur-[128px] will-change-transform"
+        className="liquid-orb-3 absolute right-[8vw] top-[34vh] h-[58vw] w-[58vw] min-h-[360px] min-w-[360px] max-h-[760px] max-w-[760px] rounded-full blur-[70px] will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(198, 146, 43, 0.18) 0%, rgba(198, 146, 43, 0.08) 46%, rgba(198, 146, 43, 0) 74%)",
+            "radial-gradient(circle, rgba(226, 175, 85, 0.50) 0%, transparent 60%)",
         }}
       />
 
-      {/* Orb 4: Soft champagne-latte counterweight (bottom-right) */}
+      {/* Deep roasted caramel/espresso accent orb (bottom-left edge behind footer/cards) */}
       <div
-        className="liquid-orb-4 absolute bottom-[8vh] -left-[10vw] h-[52vw] w-[52vw] min-h-[280px] min-w-[280px] max-h-[620px] max-w-[620px] rounded-full blur-[96px] sm:blur-[120px] will-change-transform"
+        className="liquid-orb-4 absolute -bottom-[12vh] -left-[10vw] h-[54vw] w-[54vw] min-h-[320px] min-w-[320px] max-h-[680px] max-w-[680px] rounded-full blur-[70px] will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(223, 204, 181, 0.38) 0%, rgba(230, 201, 140, 0.16) 52%, rgba(248, 243, 235, 0) 76%)",
+            "radial-gradient(circle, rgba(120, 74, 40, 0.35) 0%, transparent 65%)",
         }}
       />
 
